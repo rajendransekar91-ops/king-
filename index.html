@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -182,6 +183,96 @@ padding:11px
 background:#80672c33
 }
 #homeScreen{touch-action:pan-y}
+
+/* KING CAMERA LIVE PREVIEW */
+
+#cameraScreen{
+display:none;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+height:100dvh;
+z-index:40;
+background:#000;
+color:#fff;
+padding:0;
+margin:0;
+border-radius:0;
+overflow:hidden
+}
+
+#cameraPreview{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+background:#000;
+display:block;
+}
+
+.cameraTop{
+position:absolute;
+top:0;
+left:0;
+right:0;
+z-index:2;
+padding:
+calc(env(safe-area-inset-top) + 14px)
+18px 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:linear-gradient(#0009,transparent);
+}
+
+.cameraBrand{
+font-size:17px;
+font-weight:700;
+letter-spacing:2px;
+color:#fff
+}
+
+.cameraClose{
+width:44px;
+height:44px;
+border:1px solid #ffffff66;
+border-radius:50%;
+background:#0008;
+color:#fff;
+font-size:22px;
+display:grid;
+place-items:center
+}
+
+.cameraBottom{
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+z-index:2;
+padding:20px 15px
+calc(env(safe-area-inset-bottom) + 25px);
+text-align:center;
+background:linear-gradient(transparent,#0009);
+}
+
+.cameraStatus{
+font-size:13px;
+color:#fff;
+background:#0007;
+padding:9px 14px;
+border-radius:20px;
+display:inline-block;
+}
+
+@media(min-width:700px){
+#cameraPreview{
+object-fit:contain;
+}
+}
+
 @media(min-width:560px){
 #homeGrid{
 grid-template-columns:repeat(5,minmax(0,1fr));
@@ -310,6 +401,40 @@ This feature will be added in its next development phase.
 
 </main>
 
+<!-- KING CAMERA SCREEN -->
+
+<section id="cameraScreen">
+
+<video
+id="cameraPreview"
+autoplay
+muted
+playsinline
+></video>
+
+<div class="cameraTop">
+
+<div class="cameraBrand">KING CAMERA</div>
+
+<button
+class="cameraClose"
+id="cameraClose"
+type="button"
+aria-label="Close camera"
+>×</button>
+
+</div>
+
+<div class="cameraBottom">
+
+<span class="cameraStatus" id="cameraStatus">
+Starting camera...
+</span>
+
+</div>
+
+</section>
+
 <div id="toast" role="status"></div>
 
 <script>
@@ -363,6 +488,11 @@ let route="home";
 let routeStack=["home"];
 let drag=null;
 
+/* CAMERA VARIABLES */
+
+let cameraStream=null;
+let cameraRequest=0;
+
 function persist(){
 try{
 localStorage.setItem(
@@ -402,7 +532,6 @@ grid.innerHTML="";
 
 icons.sort((a,b)=>a.order-b.order).forEach(icon=>{
 
-// Hide Settings and Security from home.
 if(icon.id==="settings"||icon.id==="security"){
 return;
 }
@@ -737,6 +866,119 @@ toast("Home layout reset");
 
 };
 
+/* CAMERA FUNCTIONS */
+
+function stopCameraPreview(){
+
+cameraRequest++;
+
+if(cameraStream){
+
+cameraStream.getTracks().forEach(track=>{
+track.stop();
+});
+
+cameraStream=null;
+
+}
+
+const video=$("cameraPreview");
+
+if(video){
+video.pause();
+video.srcObject=null;
+}
+
+}
+
+async function startCameraPreview(){
+
+stopCameraPreview();
+
+const request=cameraRequest;
+
+$("cameraStatus").textContent="Starting camera...";
+
+if(!navigator.mediaDevices||
+!navigator.mediaDevices.getUserMedia){
+
+$("cameraStatus").textContent=
+"Camera unavailable. Use HTTPS or check Android WebView.";
+
+return;
+}
+
+try{
+
+const stream=await navigator.mediaDevices.getUserMedia({
+
+video:{
+facingMode:{ideal:"environment"},
+width:{ideal:1920},
+height:{ideal:1080}
+},
+
+audio:false
+
+});
+
+if(request!==cameraRequest||route!=="Camera"){
+
+stream.getTracks().forEach(track=>{
+track.stop();
+});
+
+return;
+
+}
+
+cameraStream=stream;
+
+const video=$("cameraPreview");
+
+video.srcObject=stream;
+
+await video.play();
+
+$("cameraStatus").textContent="Live Preview";
+
+}catch(error){
+
+console.error("KING Camera:",error);
+
+if(request!==cameraRequest)return;
+
+if(error.name==="NotAllowedError"||
+error.name==="PermissionDeniedError"){
+
+$("cameraStatus").textContent=
+"Camera permission denied. Allow camera access.";
+
+}else if(error.name==="NotFoundError"){
+
+$("cameraStatus").textContent=
+"No camera found on this device.";
+
+}else if(error.name==="NotReadableError"){
+
+$("cameraStatus").textContent=
+"Camera is being used by another app.";
+
+}else{
+
+$("cameraStatus").textContent=
+"Unable to start camera. Check permissions.";
+
+}
+
+}
+
+}
+
+$("cameraClose").onclick=goBack;
+
+/* NAVIGATION */
+
 function openRoute(next){
 
 closeQuick();
@@ -768,7 +1010,18 @@ route==="home"?"block":"none";
 $(id).style.display="none";
 });
 
-if(route==="iconEditor"){
+$("cameraScreen").style.display=
+route==="Camera"?"block":"none";
+
+if(route!=="Camera"){
+stopCameraPreview();
+}
+
+if(route==="Camera"){
+
+startCameraPreview();
+
+}else if(route==="iconEditor"){
 
 $("iconScreen").style.display="block";
 
@@ -817,6 +1070,8 @@ route=routeStack[routeStack.length-1];
 showRoute();
 
 });
+
+/* QUICK SETTINGS GESTURES */
 
 let pinchDistance=0;
 let pinchOpened=false;
@@ -897,6 +1152,12 @@ lastScale=scale;
 });
 
 }
+
+/* STOP CAMERA WHEN APP PAGE IS CLOSED */
+
+window.addEventListener("pagehide",()=>{
+stopCameraPreview();
+});
 
 applyTheme();
 renderHome();
