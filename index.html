@@ -1,914 +1,143 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0c">
-<title>KING</title>
+Upgrade the existing KING App with a fully functional advanced professional camera system and premium luxury design.
+
+IMPORTANT: Do not delete, replace, rename, disable or damage any existing features, files, functions, settings, gallery, photo editor, video editor, security, navigation or stored user data. Add new features without breaking the current app.
+
+1. Premium Camera UI
+
+- Luxury black and metallic gold theme
+- Professional full-screen camera viewfinder
+- Smooth animations and premium transitions
+- Rounded glass-style controls
+- Animated circular shutter button
+- Minimal professional camera icons
+- Dynamic camera toolbar
+- Responsive mobile layout
+- Support existing dark and light themes
+
+2. Camera Modes
+
+- Photo
+- Video
+- Portrait
+- Night
+- Pro Manual
+- Panorama
+- Macro
+- Slow Motion
+- Time Lapse
+- Document Scanner
+- Selfie
+- Dual Camera
+- Cinematic
+- High Resolution
+- Burst Mode
+
+3. Professional Camera Controls
+
+- ISO adjustment
+- Shutter speed adjustment
+- Exposure compensation
+- Manual focus
+- White balance
+- Temperature adjustment
+- Zoom slider
+- Tap to focus
+- Focus lock
+- AE/AF lock
+- Grid lines
+- Golden ratio grid
+- Level indicator
+- Histogram
+- Flash control
+- Torch control
+- Camera timer
+- Front and rear camera switching
+- Volume button shutter support
+
+4. Advanced Photo Features
+
+- HDR
+- RAW capture where supported
+- High-resolution capture
+- AI image enhancement
+- Portrait background blur
+- Beauty mode
+- Skin tone adjustment
+- Professional cinematic filters
+- Noise reduction
+- Image sharpening
+- Automatic color correction
+- Low-light enhancement
+- Face detection
+- Object tracking
+
+5. Advanced Video Features
+
+- 720p, 1080p and 4K resolution
+- 24, 30, 60 and 120 FPS where supported
+- Video stabilization
+- Microphone control
+- Audio level meter
+- Video bitrate selection
+- Recording pause and resume
+- Video recording timer
+- Cinematic filters
+- Slow motion
+- Time lapse
+- Capture photo during recording where supported
+
+6. Premium Camera Layout
+
+Top toolbar:
+Flash | HDR | Timer | Settings
+
+Center:
+Full-screen live camera preview with optional grid and focus indicator.
+
+Bottom toolbar:
+Gallery thumbnail | Animated shutter button | Camera switch
+
+Above shutter:
+Horizontally swipeable camera modes.
 
-<style>
-:root{
---bg:#09090b;
---panel:#151518;
---gold:#e6c15a;
---text:#f7f4ea;
---muted:#aaa49a
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font:15px Inter,system-ui,Arial,sans-serif;
-min-height:100vh
-}
-body.light{
---bg:#f4f1e9;
---panel:#fffdf7;
---text:#201d16;
---muted:#716b60
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.topbar{height:60px}
-main{
-padding:8px 14px 30px;
-max-width:900px;
-margin:auto
-}
-#homeGrid{
-position:relative;
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px 14px;
-align-items:start;
-min-height:300px;
-touch-action:pan-y
-}
-.tile{
-min-width:0;
-min-height:100px;
-border:0!important;
-outline:0!important;
-box-shadow:none!important;
-background:transparent;
-color:var(--text);
-border-radius:20px;
-padding:8px 4px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:8px;
-touch-action:pan-y;
-user-select:none;
-position:relative
-}
-.tile .appicon{
-width:64px;
-height:64px;
-border-radius:19px;
-display:grid;
-place-items:center;
-background:linear-gradient(145deg,#29282a,#111113);
-box-shadow:0 7px 18px #0007;
-overflow:hidden
-}
-body.light .tile .appicon{
-background:linear-gradient(145deg,#fff,#e8e3d8);
-box-shadow:0 5px 14px #0002
-}
-.tile .pic{
-width:100%;
-height:100%;
-object-fit:cover
-}
-.tile .emoji{font-size:34px;line-height:1}
-.tile .label{
-font-size:12px;
-color:var(--muted);
-text-align:center;
-max-width:100%;
-overflow-wrap:anywhere
-}
-.tile.dragging{
-opacity:.7;
-transform:scale(1.06)
-}
-.screen{
-display:none;
-background:var(--panel);
-border-radius:20px;
-padding:18px;
-min-height:55vh
-}
-.screen h2{
-margin:0 0 16px;
-color:var(--gold);
-font-size:21px
-}
-.field{
-display:block;
-margin:12px 0 5px;
-color:var(--muted);
-font-size:13px
-}
-input,select{
-width:100%;
-padding:12px;
-border-radius:11px;
-border:1px solid #77612b;
-background:var(--bg);
-color:var(--text)
-}
-.actions{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:16px
-}
-.primary,.secondary,.danger{
-border-radius:11px;
-padding:11px 15px;
-border:0
-}
-.primary{background:var(--gold);color:#17130a}
-.secondary{background:#29251b;color:var(--gold)}
-.danger{background:#48201e;color:#ffaaa2}
-.note{
-color:var(--muted);
-font-size:13px;
-line-height:1.5
-}
-.row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
-#toast{
-position:fixed;
-left:50%;
-bottom:22px;
-transform:translateX(-50%);
-background:#29251b;
-color:#fff1bd;
-padding:10px 14px;
-border-radius:12px;
-display:none;
-z-index:30
-}
-#quickSettings{
-position:fixed;
-right:14px;
-top:14px;
-z-index:25;
-background:var(--panel);
-border:1px solid #8a7134;
-border-radius:16px;
-padding:10px;
-display:none;
-box-shadow:0 10px 30px #0008;
-min-width:200px
-}
-#quickSettings button{
-display:block;
-width:100%;
-text-align:left;
-margin:4px 0;
-background:transparent;
-color:var(--gold);
-border:0;
-border-radius:9px;
-padding:11px
-}
-#quickSettings button:active{
-background:#80672c33
-}
-#homeScreen{touch-action:pan-y}
-@media(min-width:560px){
-#homeGrid{
-grid-template-columns:repeat(5,minmax(0,1fr));
-gap:26px
-}
-}
-</style>
-</head>
+Zoom controls:
+0.5x | 1x | 2x | 3x | 5x | 10x, depending on device capability.
 
-<body>
+7. Gallery Integration
 
-<div class="topbar"></div>
+- Automatically save captured photos to the existing Photos gallery.
+- Automatically save recorded videos to the existing Videos gallery.
+- Preserve original image quality.
+- Open captured media from the camera thumbnail.
+- Support existing advanced photo editing features.
+- Maintain existing gallery grid zoom and layout settings.
+- Do not lose existing photos or videos.
 
-<div id="quickSettings">
-<button id="quickOpenSettings" type="button">
-⚙️ Settings
-</button>
+8. Android Integration
 
-<button id="quickSecurity" type="button">
-🔐 Security
-</button>
+- Support Android APK and web versions.
+- Use native Android camera capabilities through the existing app wrapper where available.
+- Request camera and microphone permissions correctly.
+- Support offline operation.
+- Support Android back button navigation.
+- Prevent the app from closing when pressing Back inside the camera.
+- Release camera resources when exiting.
+- Save media using the existing storage system.
 
-<button id="quickArrange" type="button">
-✏️ Arrange icons
-</button>
+9. Technical Requirements
 
-<button id="quickTheme" type="button">
-☼ Dark / Light mode
-</button>
+Detect actual device camera capabilities before displaying advanced controls. Only enable supported features. Clearly mark unsupported features instead of creating fake buttons.
 
-<button id="quickClose" type="button">
-✓ Close
-</button>
-</div>
+Do not use simulated camera controls that have no real functionality.
 
-<main>
+Preserve the existing project structure and all working features.
 
-<section id="homeScreen">
+10. Final Output
 
-<div id="homeGrid"
-aria-label="KING app shortcuts"></div>
+Implement the complete working camera system directly in the existing project.
 
-<p class="note" id="editHint" hidden>
-Arrange mode: hold and drag an icon to move it.
-Long-press an icon outside Arrange mode to edit it.
-</p>
+Provide complete updated code for every modified file, including any required Android configuration changes.
 
-</section>
+Do not provide incomplete code, placeholders or demo-only functionality.
 
-<section class="screen" id="iconScreen">
-
-<h2>Customize app icon</h2>
-
-<label class="field" for="iconLabel">App name</label>
-<input id="iconLabel" maxlength="24">
-
-<label class="field" for="iconEmoji">Emoji</label>
-<input id="iconEmoji" maxlength="8" placeholder="⭐">
-
-<label class="field" for="iconImage">Choose icon photo</label>
-<input id="iconImage" type="file" accept="image/*">
-
-<div class="row">
-
-<div>
-<label class="field" for="iconColor">
-Icon background
-</label>
-<input id="iconColor" type="color" value="#1c1c20">
-</div>
-
-<div>
-<label class="field" for="iconShape">Icon shape</label>
-<select id="iconShape">
-<option value="19px">Rounded</option>
-<option value="50%">Circle</option>
-<option value="8px">Square</option>
-</select>
-</div>
-
-</div>
-
-<div class="actions">
-<button class="primary" id="saveIcon">Save changes</button>
-<button class="secondary" id="cancelIcon">Cancel</button>
-<button class="danger" id="resetIcon">Reset icon</button>
-</div>
-
-<p class="note">
-Icon customisation is saved on this device.
-</p>
-
-</section>
-
-<section class="screen" id="settingsScreen">
-
-<h2>Settings</h2>
-
-<div class="actions">
-<button class="secondary" id="resetLayout">
-Reset home layout
-</button>
-</div>
-
-</section>
-
-<section class="screen" id="securityScreen">
-
-<h2>Security</h2>
-
-<p class="note">
-Security features will be added in the next development phase.
-</p>
-
-</section>
-
-<section class="screen" id="featureScreen">
-
-<h2 id="featureTitle"></h2>
-
-<p class="note">
-This feature will be added in its next development phase.
-</p>
-
-</section>
-
-</main>
-
-<div id="toast" role="status"></div>
-
-<script>
-
-const defaults=[
-{id:"camera",name:"Camera",emoji:"📸",type:"Camera"},
-{id:"photos",name:"Photos",emoji:"🖼️",type:"Photos"},
-{id:"videos",name:"Videos",emoji:"🎥",type:"Videos"},
-{id:"music",name:"Music",emoji:"🎵",type:"Music"},
-{id:"profile",name:"Profile",emoji:"👤",type:"Profile"},
-{id:"notes",name:"Notes",emoji:"📝",type:"Notes"},
-{id:"files",name:"Files",emoji:"📁",type:"Files"},
-{id:"gmail",name:"Gmail",emoji:"📧",type:"Gmail"},
-{id:"security",name:"Security",emoji:"🔐",type:"Security"},
-{id:"settings",name:"Settings",emoji:"⚙️",type:"Settings"}
-];
-
-const $=id=>document.getElementById(id);
-
-function load(k,f){
-try{
-let x=localStorage.getItem(k);
-return x?JSON.parse(x):f;
-}catch{return f}
-}
-
-const cloneDefaults=()=>defaults.map((x,i)=>({
-...x,
-photo:"",
-color:"#242326",
-shape:"19px",
-order:i,
-x:null,
-y:null
-}));
-
-let saved=load("king.phase1.icons",[]);
-
-let icons=cloneDefaults().map(x=>({
-...x,
-...(Array.isArray(saved)?
-saved.find(s=>s.id===x.id)||{}:{})
-}));
-
-let theme=load("king.phase1.theme","dark");
-
-let customize=false;
-let editingId=null;
-let pendingPhoto="";
-let route="home";
-let routeStack=["home"];
-let drag=null;
-
-function persist(){
-try{
-localStorage.setItem(
-"king.phase1.icons",
-JSON.stringify(icons)
-);
-localStorage.setItem(
-"king.phase1.theme",
-JSON.stringify(theme)
-);
-}catch{
-toast("Storage full. Choose a smaller icon photo.");
-}
-}
-
-function toast(s){
-$("toast").textContent=s;
-$("toast").style.display="block";
-clearTimeout(toast.t);
-toast.t=setTimeout(()=>{
-$("toast").style.display="none";
-},2200);
-}
-
-function applyTheme(){
-document.body.classList.toggle(
-"light",theme==="light"
-);
-$("quickTheme").textContent=
-theme==="light"?"☾ Light mode":"☼ Dark mode";
-}
-
-function renderHome(){
-
-const grid=$("homeGrid");
-grid.innerHTML="";
-
-icons.sort((a,b)=>a.order-b.order).forEach(icon=>{
-
-// Hide Settings and Security from home.
-if(icon.id==="settings"||icon.id==="security"){
-return;
-}
-
-const b=document.createElement("button");
-b.type="button";
-b.className="tile";
-b.dataset.id=icon.id;
-
-if(icon.x!==null&&icon.y!==null){
-b.style.position="absolute";
-b.style.left=icon.x+"px";
-b.style.top=icon.y+"px";
-}
-
-const app=document.createElement("span");
-app.className="appicon";
-app.style.background=icon.color;
-app.style.borderRadius=icon.shape;
-
-if(icon.photo){
-
-const img=document.createElement("img");
-img.className="pic";
-img.src=icon.photo;
-img.alt="";
-app.appendChild(img);
-
-}else{
-
-const em=document.createElement("span");
-em.className="emoji";
-em.textContent=icon.emoji;
-app.appendChild(em);
-
-}
-
-b.appendChild(app);
-
-const label=document.createElement("span");
-label.className="label";
-label.textContent=icon.name;
-b.appendChild(label);
-
-b.addEventListener("click",()=>{
-
-if(b.dataset.dragged==="1"){
-b.dataset.dragged="0";
-return;
-}
-
-if(b.dataset.held==="1"){
-b.dataset.held="0";
-return;
-}
-
-if(!customize){
-openRoute(icon.type);
-}
-
-});
-
-b.addEventListener("pointerdown",e=>{
-startPress(e,b,icon.id);
-});
-
-grid.appendChild(b);
-
-});
-
-}
-
-function startPress(e,el,id){
-
-if(e.button!==undefined&&e.button!==0)return;
-
-const startX=e.clientX;
-const startY=e.clientY;
-
-let started=false;
-let moved=false;
-
-el.dataset.held="0";
-
-const timer=setTimeout(()=>{
-
-started=true;
-el.dataset.held="1";
-
-if(customize){
-
-const r=el.getBoundingClientRect();
-const g=$("homeGrid").getBoundingClientRect();
-
-drag={
-id,
-el,
-offsetX:startX-r.left,
-offsetY:startY-r.top,
-grid:g
-};
-
-el.classList.add("dragging");
-el.style.touchAction="none";
-
-}else{
-
-openIconEditor(id);
-
-}
-
-try{navigator.vibrate?.(25)}catch{}
-
-},550);
-
-const move=ev=>{
-
-if(!started){
-
-if(Math.hypot(
-ev.clientX-startX,
-ev.clientY-startY
-)>10){
-clearTimeout(timer);
-moved=true;
-}
-
-return;
-}
-
-if(!customize||!drag)return;
-
-if(ev.cancelable)ev.preventDefault();
-
-const x=Math.max(0,Math.min(
-drag.grid.width-el.offsetWidth,
-ev.clientX-drag.grid.left-drag.offsetX
-));
-
-const y=Math.max(0,Math.min(
-Math.max(0,window.innerHeight-
-drag.grid.top-el.offsetHeight),
-ev.clientY-drag.grid.top-drag.offsetY
-));
-
-el.style.position="absolute";
-el.style.left=x+"px";
-el.style.top=y+"px";
-el.style.zIndex="5";
-
-};
-
-const end=()=>{
-
-clearTimeout(timer);
-
-window.removeEventListener("pointermove",move);
-window.removeEventListener("pointerup",end);
-window.removeEventListener("pointercancel",end);
-
-if(started&&customize&&drag&&drag.id===id){
-
-const r=el.getBoundingClientRect();
-const g=drag.grid;
-const item=icons.find(i=>i.id===id);
-
-item.x=Math.max(0,r.left-g.left);
-item.y=Math.max(0,r.top-g.top);
-
-el.classList.remove("dragging");
-el.style.zIndex="";
-el.dataset.dragged="1";
-
-drag=null;
-persist();
-
-}
-
-setTimeout(()=>{
-el.dataset.held="0";
-el.dataset.dragged="0";
-},500);
-
-};
-
-window.addEventListener("pointermove",move,{passive:false});
-window.addEventListener("pointerup",end);
-window.addEventListener("pointercancel",end);
-
-}
-
-function openIconEditor(id){
-
-editingId=id;
-
-const x=icons.find(i=>i.id===id);
-if(!x)return;
-
-pendingPhoto=x.photo||"";
-
-$("iconLabel").value=x.name;
-$("iconEmoji").value=x.emoji;
-$("iconColor").value=x.color;
-$("iconShape").value=x.shape;
-$("iconImage").value="";
-
-openRoute("iconEditor");
-
-}
-
-$("iconImage").addEventListener("change",e=>{
-
-const f=e.target.files?.[0];
-if(!f)return;
-
-if(!f.type.startsWith("image/")){
-toast("Choose an image file.");
-return;
-}
-
-if(f.size>2*1024*1024){
-toast("Choose an image under 2 MB.");
-e.target.value="";
-return;
-}
-
-const r=new FileReader();
-r.onload=()=>pendingPhoto=r.result;
-r.readAsDataURL(f);
-
-});
-
-$("saveIcon").onclick=()=>{
-
-const x=icons.find(i=>i.id===editingId);
-if(!x)return;
-
-x.name=$("iconLabel").value.trim()||x.name;
-x.emoji=$("iconEmoji").value.trim()||"⭐";
-x.color=$("iconColor").value;
-x.shape=$("iconShape").value;
-x.photo=pendingPhoto;
-
-persist();
-renderHome();
-goBack();
-toast("Icon saved");
-
-};
-
-$("cancelIcon").onclick=goBack;
-
-$("resetIcon").onclick=()=>{
-
-const d=defaults.find(i=>i.id===editingId);
-const x=icons.find(i=>i.id===editingId);
-
-if(!d||!x)return;
-
-Object.assign(x,{
-name:d.name,
-emoji:d.emoji,
-photo:"",
-color:"#242326",
-shape:"19px",
-x:null,
-y:null
-});
-
-persist();
-renderHome();
-goBack();
-
-};
-
-function closeQuick(){
-$("quickSettings").style.display="none";
-}
-
-function showQuick(){
-if(route!=="home")return;
-$("quickSettings").style.display="block";
-}
-
-$("quickOpenSettings").onclick=()=>{
-closeQuick();
-openRoute("settings");
-};
-
-$("quickSecurity").onclick=()=>{
-closeQuick();
-openRoute("security");
-};
-
-$("quickArrange").onclick=()=>{
-
-customize=!customize;
-
-$("editHint").hidden=!customize;
-
-$("quickArrange").textContent=customize?
-"✓ Finish arranging":"✏️ Arrange icons";
-
-closeQuick();
-
-toast(customize?
-"Hold and drag icons to move":
-"Arrangement saved");
-
-};
-
-$("quickTheme").onclick=()=>{
-
-theme=theme==="dark"?"light":"dark";
-applyTheme();
-persist();
-
-};
-
-$("quickClose").onclick=closeQuick;
-
-$("resetLayout").onclick=()=>{
-
-icons=cloneDefaults();
-customize=false;
-$("editHint").hidden=true;
-$("quickArrange").textContent="✏️ Arrange icons";
-
-persist();
-renderHome();
-toast("Home layout reset");
-
-};
-
-function openRoute(next){
-
-closeQuick();
-
-routeStack.push(next);
-route=next;
-
-history.pushState(
-{king:true,route:next},
-"",
-"#"+next
-);
-
-showRoute();
-
-}
-
-function showRoute(){
-
-$("homeScreen").style.display=
-route==="home"?"block":"none";
-
-[
-"iconScreen",
-"settingsScreen",
-"securityScreen",
-"featureScreen"
-].forEach(id=>{
-$(id).style.display="none";
-});
-
-if(route==="iconEditor"){
-
-$("iconScreen").style.display="block";
-
-}else if(route==="settings"){
-
-$("settingsScreen").style.display="block";
-
-}else if(route==="security"){
-
-$("securityScreen").style.display="block";
-
-}else if(route!=="home"){
-
-$("featureScreen").style.display="block";
-$("featureTitle").textContent=route;
-
-}
-
-if(route!=="home"){
-closeQuick();
-}
-
-}
-
-function goBack(){
-
-if(routeStack.length<=1){
-closeQuick();
-return false;
-}
-
-history.back();
-return true;
-
-}
-
-window.addEventListener("popstate",()=>{
-
-closeQuick();
-
-if(routeStack.length>1){
-routeStack.pop();
-}
-
-route=routeStack[routeStack.length-1];
-showRoute();
-
-});
-
-let pinchDistance=0;
-let pinchOpened=false;
-
-document.addEventListener("touchstart",e=>{
-
-if(e.touches.length===2&&route==="home"){
-
-pinchDistance=Math.hypot(
-e.touches[0].clientX-e.touches[1].clientX,
-e.touches[0].clientY-e.touches[1].clientY
-);
-
-pinchOpened=false;
-
-}
-
-},{passive:true});
-
-document.addEventListener("touchmove",e=>{
-
-if(
-e.touches.length===2&&
-pinchDistance>0&&
-route==="home"
-){
-
-const d=Math.hypot(
-e.touches[0].clientX-e.touches[1].clientX,
-e.touches[0].clientY-e.touches[1].clientY
-);
-
-if(d<pinchDistance-30&&!pinchOpened){
-
-pinchOpened=true;
-showQuick();
-
-}
-
-}
-
-},{passive:true});
-
-document.addEventListener("touchend",e=>{
-
-if(e.touches.length<2){
-pinchDistance=0;
-pinchOpened=false;
-}
-
-},{passive:true});
-
-document.addEventListener("click",e=>{
-
-if(
-$("quickSettings").style.display==="block"&&
-!$("quickSettings").contains(e.target)
-){
-closeQuick();
-}
-
-});
-
-let lastScale=window.visualViewport?.scale||1;
-
-if(window.visualViewport){
-
-window.visualViewport.addEventListener("resize",()=>{
-
-const scale=window.visualViewport.scale||1;
-
-if(route==="home"&&scale<lastScale-0.02){
-showQuick();
-}
-
-lastScale=scale;
-
-});
-
-}
-
-applyTheme();
-renderHome();
-showRoute();
-
-history.replaceState(
-{king:true,route:"home"},
-"",
-"#home"
-);
-
-</script>
-
-</body>
-</html>
+Test camera capture, video recording, gallery saving, permissions, navigation and existing features before completing the update.
