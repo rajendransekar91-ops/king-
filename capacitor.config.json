@@ -1,0 +1,8 @@
+{
+  "appId": "com.rajendran.king",
+  "appName": "KING",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
