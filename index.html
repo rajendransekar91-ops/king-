@@ -164,7 +164,7 @@ $("quickSecurity").onclick=()=>{
 };
 $("resetLayout").onclick=()=>{icons=cloneDefaults();persist();renderHome();toast("Home layout reset")};
 function openRoute(next){routeStack.push(next);route=next;history.pushState({king:true,route:next},"","#"+next);showRoute()}
-function showRoute(){$("homeScreen").style.display=route==="home"?"block":"none";["iconScreen","settingsScreen","featureScreen"].forEach(id=>$(id).style.display="none");if(route==="iconEditor")$("iconScreen").style.display="block";else if(route==="settings")$("settingsScreen").style.display="block";else if(route!=="home"){$("featureScreen").style.display="block";$("featureTitle").textContent=route}if(route!=="home")$("quickSettings").style.display="none"}
+function showRoute(){$("homeScreen").style.display=route==="home"?"block":"none";["iconScreen","settingsScreen","securityScreen","featureScreen"].forEach(id=>$(id).style.display="none");if(route==="iconEditor")$("iconScreen").style.display="block";else if(route==="Security")$("securityScreen").style.display="block";else if(route!=="home"){$("featureScreen").style.display="block";$("featureTitle").textContent=route}if(route!=="home")$("quickSettings").style.display="none"}
 function goBack(){if(routeStack.length<=1)return false;if(history.state?.king){history.back();return true}routeStack.pop();route=routeStack[routeStack.length-1];showRoute();return true}
 window.addEventListener("popstate",()=>{if(routeStack.length>1){routeStack.pop();route=routeStack[routeStack.length-1];showRoute()}});
 /* Pinch outward (zoom out) on the home screen reveals quick settings. */
