@@ -79,7 +79,7 @@ function load(k,f){try{let x=localStorage.getItem(k);return x?JSON.parse(x):f}ca
 const cloneDefaults=()=>defaults.map((x,i)=>({...x,photo:"",color:"#242326",shape:"19px",order:i,x:null,y:null}));
 let icons=load("king.phase1.icons",cloneDefaults()).map((x,i)=>({...cloneDefaults()[i],...x}));
 let theme=load("king.phase1.theme","dark");
-let customize=false,editingId=null,pendingPhoto="",route="home",routeStack=["home"],drag=null,holdTimer=null;
+let customize=false,editingId=null,pendingPhoto="",route="home",routeStack=["home"],drag=null,holdTimer=null,suppressClickUntil=0;
 function persist(){try{localStorage.setItem("king.phase1.icons",JSON.stringify(icons));localStorage.setItem("king.phase1.theme",JSON.stringify(theme))}catch{toast("Storage full. Choose a smaller icon photo.")}}
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",2200)}
 function applyTheme(){document.body.classList.toggle("light",theme==="light");$("quickTheme").textContent=theme==="light"?"☾ Light mode":"☼ Dark mode"}
@@ -92,7 +92,7 @@ function renderHome(){
   if(icon.photo){const img=document.createElement("img");img.className="pic";img.src=icon.photo;img.alt="";app.appendChild(img)}
   else{const em=document.createElement("span");em.className="emoji";em.textContent=icon.emoji;app.appendChild(em)}
   b.appendChild(app);const label=document.createElement("span");label.className="label";label.textContent=icon.name;b.appendChild(label);
-  b.addEventListener("click",()=>{if(b.dataset.dragged==="1"){b.dataset.dragged="0";return}if(!customize)openRoute(icon.type==="Settings"?"settings":icon.type)});
+b.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;if(b.dataset.dragged==="1"){b.dataset.dragged="0";return}if(!customize)openRoute(icon.type==="Settings"?"settings":icon.type)});
   b.addEventListener("pointerdown",e=>startPress(e,b,icon.id));grid.appendChild(b);
  });
 }
@@ -100,7 +100,9 @@ function startPress(e,el,id){
  if(e.button!==undefined&&e.button!==0)return;
  const startX=e.clientX,startY=e.clientY;let started=false;
  holdTimer=setTimeout(()=>{
-  if(customize){started=true;const r=el.getBoundingClientRect(),g=$("homeGrid").getBoundingClientRect();drag={id,el,offsetX:startX-r.left,offsetY:startY-r.top,grid:g};el.classList.add("dragging");try{navigator.vibrate?.(25)}catch{}}
+  started=true;
+  suppressClickUntil=Date.now()+900;
+  if(customize){const r=el.getBoundingClientRect(),g=$("homeGrid").getBoundingClientRect();drag={id,el,offsetX:startX-r.left,offsetY:startY-r.top,grid:g};el.classList.add("dragging");try{navigator.vibrate?.(25)}catch{}}
   else{started=true;openIconEditor(id);try{navigator.vibrate?.(30)}catch{}}
  },550);
  const move=ev=>{
