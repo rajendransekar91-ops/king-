@@ -129,6 +129,28 @@ $("resetIcon").onclick=()=>{const d=defaults.find(i=>i.id===editingId),x=icons.f
 $("quickArrange").onclick=()=>{customize=!customize;$("editHint").hidden=!customize;$("quickArrange").textContent=customize?"✓ Finish arranging":"✏️ Arrange icons";toast(customize?"Hold and drag icons to move":"Arrangement saved")};
 $("quickTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme();persist()};
 $("quickClose").onclick=()=>$("quickSettings").style.display="none";
+ $("quickReset").onclick=()=>{
+  icons.forEach((icon,i)=>{
+    icon.order=i;
+    icon.x=null;
+    icon.y=null;
+  });
+  customize=false;
+  $("editHint").hidden=true;
+  $("quickArrange").textContent="✏️ Arrange icons";
+  persist();
+  renderHome();
+  $("quickSettings").style.display="none";
+  toast("Home layout reset");
+};
+
+$("quickSettingsPage").onclick=()=>{
+  openRoute("settings");
+};
+
+$("quickSecurity").onclick=()=>{
+  openRoute("Security");
+};
 $("resetLayout").onclick=()=>{icons=cloneDefaults();persist();renderHome();toast("Home layout reset")};
 function openRoute(next){routeStack.push(next);route=next;history.pushState({king:true,route:next},"","#"+next);showRoute()}
 function showRoute(){$("homeScreen").style.display=route==="home"?"block":"none";["iconScreen","settingsScreen","featureScreen"].forEach(id=>$(id).style.display="none");if(route==="iconEditor")$("iconScreen").style.display="block";else if(route==="settings")$("settingsScreen").style.display="block";else if(route!=="home"){$("featureScreen").style.display="block";$("featureTitle").textContent=route}if(route!=="home")$("quickSettings").style.display="none"}
