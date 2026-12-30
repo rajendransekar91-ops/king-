@@ -1,4 +1,3 @@
-
 name: Build KING APK
 
 on:
@@ -25,7 +24,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
@@ -42,31 +41,62 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Sync Android
+        run: npx cap sync android
+
       - name: Fix Android Back Button
         run: |
           MAIN_ACTIVITY=$(find android/app/src/main/java -name MainActivity.java | head -n 1)
           PACKAGE_LINE=$(grep '^package ' "$MAIN_ACTIVITY")
+
           cat > "$MAIN_ACTIVITY" <<EOF
           $PACKAGE_LINE
 
-          import android.webkit.WebView;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
+
+              private boolean backPending = false;
+
               @Override
               public void onBackPressed() {
-                  WebView webView = getBridge() == null ? null : getBridge().getWebView();
-                  if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
-                  } else {
+
+                  if (getBridge() == null ||
+                      getBridge().getWebView() == null) {
                       super.onBackPressed();
+                      return;
                   }
+
+                  if (backPending) return;
+
+                  backPending = true;
+
+                  String script =
+                      "(function() {" +
+                      "if (typeof route !== 'undefined') {" +
+                      "if (document.getElementById('quickSettings').style.display === 'block') {" +
+                      "closeQuick(); return true;" +
+                      "}" +
+                      "if (route !== 'home') {" +
+                      "goBack(); return true;" +
+                      "}" +
+                      "}" +
+                      "return false;" +
+                      "})()";
+
+                  getBridge().getWebView().evaluateJavascript(
+                      script,
+                      result -> {
+                          backPending = false;
+
+                          if (!"true".equals(result)) {
+                              super.onBackPressed();
+                          }
+                      }
+                  );
               }
           }
           EOF
-          
-      - name: Sync Android
-        run: npx cap sync android
 
       - name: Build APK
         run: |
