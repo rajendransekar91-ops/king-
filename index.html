@@ -1036,13 +1036,55 @@ stopCamera();
 $("kingCamera").style.display="none";
 }
 
-function saveFile(blob,extension){
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="KING_"+Date.now()+"."+extension;
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),60000);
+async function saveFile(blob,extension){
+
+try{
+
+const { Filesystem, Directory } =
+Capacitor.Plugins;
+
+const fileName =
+"KING_"+Date.now()+"."+extension;
+
+const base64 = await new Promise((resolve,reject)=>{
+
+const reader = new FileReader();
+
+reader.onload = () => {
+resolve(reader.result.split(",")[1]);
+};
+
+reader.onerror = reject;
+
+reader.readAsDataURL(blob);
+
+});
+
+const folder =
+extension==="jpg" ? "Photos" : "Videos";
+
+await Filesystem.mkdir({
+path:folder,
+directory:Directory.Data,
+recursive:true
+});
+
+await Filesystem.writeFile({
+path:folder+"/"+fileName,
+data:base64,
+directory:Directory.Data
+});
+
+toast(folder==="Photos" ?
+"Photo saved privately in KING" :
+"Video saved privately in KING");
+
+}catch(error){
+
+toast("Save failed: "+error.message);
+
+}
+
 }
 
 $("camExit").onclick=()=>{
