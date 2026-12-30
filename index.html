@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+#bar{height:45px;padding:7px;text-align:right}
+button{cursor:pointer}
+#custom{background:#242424;color:gold;border:1px solid #b7950b;border-radius:10px;padding:10px}
+#desktop{position:relative;min-height:85vh;margin:5px}
+.tile{position:absolute;width:85px;height:95px;border:1px solid gold;background:#202020;color:gold;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;touch-action:none;user-select:none}
+.tile img{width:42px;height:42px;object-fit:cover;border-radius:10px}
+.symbol{font-size:32px}
+.name{font-size:13px;text-align:center;overflow-wrap:anywhere}
+#panel,#page{display:none;padding:16px;margin:12px;background:#191919;border:1px solid #a88a20;border-radius:15px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;background:#101010;color:white;border:1px solid #777;border-radius:8px}
+.action{padding:12px;background:#292929;color:gold;border:1px solid gold;border-radius:9px;margin:5px}
+</style>
+</head>
+<body>
+
+<div id="bar">
+<button id="custom" onclick="toggleEdit()">⚙️ Customize</button>
+</div>
+
+<div id="desktop"></div>
+
+<div id="panel">
+<h3>Customize Icon</h3>
+<label>Name</label><input id="iconName">
+<label>Emoji</label><input id="emoji">
+<label>Photo</label><input id="iconPhoto" type="file" accept="image/*">
+<label>Background</label><input id="bg" type="color">
+<label>Style</label>
+<select id="style">
+<option value="16px">Rounded</option>
+<option value="50%">Circle</option>
+<option value="2px">Square</option>
+</select>
+<button class="action" onclick="saveIcon()">Save</button>
+<button class="action" onclick="goBack()">Cancel</button>
+</div>
+
+<div id="page">
+<h2 id="pageTitle"></h2>
+<div id="content"></div>
+</div>
+
+<script>
+const defaults=[
+["Camera","📸"],["Photos","🖼️"],["Videos","🎥"],
+["Music","🎵"],["Profile","👤"],["Notes","📝"],
+["Files","📁"],["Gmail","📧"],["Security","🔐"],
+["Settings","⚙️"]
+];
+
+let items=JSON.parse(localStorage.getItem("kingIcons")||"null");
+if(!items)items=defaults.map((a,i)=>({
+name:a[0],emoji:a[1],type:a[0],photo:"",
+bg:"#202020",style:"16px",x:(i%3)*105,y:Math.floor(i/3)*115
+}));
+
+let edit=false,selected=0,pendingPhoto="";
+const desktop=document.getElementById("desktop");
+const panel=document.getElementById("panel");
+const page=document.getElementById("page");
+const bar=document.getElementById("bar");
+
+function save(){
+localStorage.setItem("kingIcons",JSON.stringify(items));
+}
+
+function render(){
+desktop.innerHTML="";
+items.forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="tile";
+b.style.left=a.x+"px";
+b.style.top=a.y+"px";
+b.style.background=a.bg;
+b.style.borderRadius=a.style;
+
+if(a.photo){
+let im=document.createElement("img");
+im.src=a.photo;b.appendChild(im);
+}else{
+let s=document.createElement("span");
+s.className="symbol";s.textContent=a.emoji;
+b.appendChild(s);
+}
+let n=document.createElement("span");
+n.className="name";n.textContent=a.name;
+b.appendChild(n);
+
+let sx=0,sy=0,l=0,t=0,moving=false;
+b.onpointerdown=e=>{
+sx=e.clientX;sy=e.clientY;
+l=a.x;t=a.y;moving=false;
+b.setPointerCapture(e.pointerId);
+};
+b.onpointermove=e=>{
+if(!b.hasPointerCapture(e.pointerId))return;
+if(Math.hypot(e.clientX-sx,e.clientY-sy)>12){
+moving=true;
+b.style.left=Math.max(0,l+e.clientX-sx)+"px";
+b.style.top=Math.max(0,t+e.clientY-sy)+"px";
+}
+};
+b.onpointerup=()=>{
+if(moving){
+a.x=parseInt(b.style.left);
+a.y=parseInt(b.style.top);
+save();render();
+}else if(edit){openEditor(i)}
+else openPage(a.type);
+};
+desktop.appendChild(b);
+});
+}
+
+function toggleEdit(){
+edit=!edit;
+document.getElementById("custom").textContent=edit?"✓ Done":"⚙️ Customize";
+}
+
+function openEditor(i){
+selected=i;
+let a=items[i];
+document.getElementById("iconName").value=a.name;
+document.getElementById("emoji").value=a.emoji;
+document.getElementById("bg").value=a.bg;
+document.getElementById("style").value=a.style;
+pendingPhoto=a.photo;
+document.getElementById("iconPhoto").value="";
+showScreen("panel");
+}
+
+document.getElementById("iconPhoto").onchange=e=>{
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();
+r.onload=()=>pendingPhoto=r.result;
+r.readAsDataURL(f);
+};
+
+function saveIcon(){
+let a=items[selected];
+a.name=document.getElementById("iconName").value||a.name;
+a.emoji=document.getElementById("emoji").value||"⭐";
+a.bg=document.getElementById("bg").value;
+a.style=document.getElementById("style").value;
+a.photo=pendingPhoto;
+save();goBack();
+}
+
+function openPage(type){
+showScreen("page");
+document.getElementById("pageTitle").textContent=type;
+let c=document.getElementById("content");
+c.innerHTML="";
+if(type==="Notes"){
+let t=document.createElement("textarea");
+t.rows=10;
+t.value=localStorage.getItem("kingNote")||"";
+t.oninput=()=>localStorage.setItem("kingNote",t.value);
+c.appendChild(t);
+}else c.textContent="Feature will be added in upcoming steps.";
+}
+
+let screens=["home"];
+function showScreen(s){
+screens.push(s);displayScreen();
+}
+function displayScreen(){
+let s=screens[screens.length-1];
+desktop.style.display=s==="home"?"block":"none";
+bar.style.display=s==="home"?"block":"none";
+panel.style.display=s==="panel"?"block":"none";
+page.style.display=s==="page"?"block":"none";
+}
+function goBack(){
+if(screens.length>1)screens.pop();
+displayScreen();
+render();
+}
+
+history.pushState({king:true},"","#home");
+window.onpopstate=()=>{
+goBack();
+history.pushState({king:true},"","#"+screens[screens.length-1]);
+};
+render();
+</script>
+</body>
+</html>
