@@ -93,6 +93,26 @@ input,select{width:100%;padding:12px;border-radius:11px;border:1px solid #77612b
 #videoSubtitle{position:absolute;bottom:9%;max-width:90%;text-align:center;color:white;text-shadow:0 2px 4px #000;font-weight:600;font-size:20px;white-space:pre-wrap;pointer-events:none}
 @media(min-width:650px){#videoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#videoGrid.list{display:flex}}
 
+
+/* Isolated KING Camera module */
+#cameraScreen{padding:12px;background:#080808;border:1px solid #57451f}
+.camera-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+.camera-head h2{margin:0;color:#e6c15a}
+#cameraStage{position:relative;background:#000;border-radius:16px;overflow:hidden;min-height:260px;aspect-ratio:4/3;display:grid;place-items:center;contain:layout paint;}
+#cameraPreview{width:100%;height:100%;max-height:62vh;object-fit:cover;display:block;background:#000;transform:translateZ(0);will-change:transform}
+#cameraPreview.mirror{transform:scaleX(-1) translateZ(0)}
+.camera-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none;color:#f4d77e;text-shadow:0 1px 3px #000;font-size:12px}
+.camera-controls{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.camera-controls button,.camera-controls select{border:1px solid #80682e;background:#211e17;color:#f5d77b;border-radius:12px;padding:10px 12px}
+#cameraShutter{width:66px;height:66px;border-radius:50%;border:5px solid #e6c15a;background:#f7f3e8;box-shadow:0 0 0 5px #e6c15a33;padding:0}
+#cameraShutter:active{transform:scale(.94)}
+.camera-status{font-size:12px;color:#bdb5a4;min-height:18px;text-align:center}
+.camera-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.camera-options label{font-size:12px;color:#bdb5a4;display:grid;gap:5px}
+.camera-options input,.camera-options select{min-width:0;padding:9px}
+.camera-error{color:#ffb6a9;background:#351b19;border:1px solid #7b3d32;border-radius:10px;padding:10px;margin:8px 0;font-size:13px}
+@media(prefers-reduced-motion:reduce){#cameraScreen *{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -119,6 +139,21 @@ input,select{width:100%;padding:12px;border-radius:11px;border:1px solid #77612b
 <section class="screen" id="securityScreen"><h2>Security</h2><p class="note">Security features will be added in the next development phase.</p></section>
 <section class="screen" id="featureScreen"><h2 id="featureTitle"></h2><p class="note">This feature will be added in its next development phase.</p></section>
 
+<section class="screen" id="cameraScreen" aria-label="KING Camera">
+<div class="camera-head"><h2>KING Camera</h2><button class="secondary" id="cameraClose">← Back</button></div>
+<div id="cameraStage"><video id="cameraPreview" autoplay muted playsinline></video><div class="camera-hud"><span id="cameraLensLabel">Camera starting…</span><span id="cameraFpsLabel">Auto FPS</span></div></div>
+<div id="cameraError" class="camera-error" hidden></div>
+<div class="camera-controls"><button id="cameraSwitch">⇄ Switch</button><button id="cameraShutter" aria-label="Take photo"></button><button id="cameraRecord">● Record</button></div>
+<div class="camera-controls"><button id="cameraFlash">Flash: Auto</button><button id="cameraMirror">Mirror: Off</button><button id="cameraGrid">Grid: Off</button></div>
+<div class="camera-options">
+<label>Resolution<select id="cameraResolution"><option value="auto">Auto (recommended)</option><option value="1280x720">HD 720p</option><option value="1920x1080">Full HD 1080p</option><option value="3840x2160">4K (if supported)</option></select></label>
+<label>Frame rate<select id="cameraFPS"><option value="auto">Auto (recommended)</option><option value="30">30 FPS</option><option value="60">60 FPS (if supported)</option></select></label>
+<label>Camera lens<select id="cameraLens"><option value="">Default camera</option></select></label>
+<label>Zoom<input id="cameraZoom" type="range" min="1" max="1" step="0.1" value="1"></label>
+</div>
+<p class="camera-status" id="cameraStatus" role="status">Camera access requires permission and HTTPS or localhost in a browser.</p>
+<p class="note">Photos are saved to KING Photos. Video recording is saved to KING Videos when the browser supports recording. Available lenses and quality depend on your device.</p>
+</section>
 <section class="screen" id="photosScreen">
 <h2>KING Gallery</h2>
 <div class="gallery-head">
@@ -232,7 +267,7 @@ $("quickArrange").onclick=()=>{customize=!customize;$("editHint").hidden=!custom
 $("quickTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme();persist()};$("quickClose").onclick=closeQuick;
 $("resetLayout").onclick=()=>{icons=cloneDefaults();customize=false;$("editHint").hidden=true;$("quickArrange").textContent="✏️ Arrange icons";persist();renderHome();toast("Home layout reset")};
 function openRoute(next){closeQuick();routeStack.push(next);route=next;history.pushState({king:true,route:next},"","#"+next);showRoute()}
-function showRoute(){ $("homeScreen").style.display=route==="home"?"block":"none";["iconScreen","settingsScreen","securityScreen","featureScreen","photosScreen","editor","videoGalleryScreen","videoPlayerScreen"].forEach(id=>$(id).style.display="none");if(route==="iconEditor")$("iconScreen").style.display="block";else if(route==="settings")$("settingsScreen").style.display="block";else if(route==="security")$("securityScreen").style.display="block";else if(route==="Photos"||route==="photos"){route="photos";$("photosScreen").style.display="block";renderGallery()}else if(route==="Videos"||route==="videos"||route==="videoGallery"){route="videoGallery";$("videoGalleryScreen").style.display="block";renderVideoGallery()}else if(route==="videoPlayer"){$("videoPlayerScreen").style.display="block"}else if(route==="editor")$("editor").style.display="block";else if(route!=="home"){$("featureScreen").style.display="block";$("featureTitle").textContent=route}if(route!=="home")closeQuick()}
+function showRoute(){ $("homeScreen").style.display=route==="home"?"block":"none";["iconScreen","settingsScreen","securityScreen","featureScreen","cameraScreen","photosScreen","editor","videoGalleryScreen","videoPlayerScreen"].forEach(id=>$(id).style.display="none");if(window.kingCameraReady&&route!=="Camera"&&route!=="camera")stopKingCamera();if(route==="Camera"||route==="camera"){route="camera";$("cameraScreen").style.display="block";if(window.kingCameraReady)startKingCamera()}else if(route==="iconEditor")$("iconScreen").style.display="block";else if(route==="settings")$("settingsScreen").style.display="block";else if(route==="security")$("securityScreen").style.display="block";else if(route==="Photos"||route==="photos"){route="photos";$("photosScreen").style.display="block";renderGallery()}else if(route==="Videos"||route==="videos"||route==="videoGallery"){route="videoGallery";$("videoGalleryScreen").style.display="block";renderVideoGallery()}else if(route==="videoPlayer"){$("videoPlayerScreen").style.display="block"}else if(route==="editor")$("editor").style.display="block";else if(route!=="home"){$("featureScreen").style.display="block";$("featureTitle").textContent=route}if(route!=="home")closeQuick()}
 function goBack(){if(routeStack.length<=1){closeQuick();return false}history.back();return true}
 window.addEventListener("popstate",()=>{closeQuick();if(routeStack.length>1)routeStack.pop();route=routeStack[routeStack.length-1];showRoute()});
 let pinchDistance=0,pinchOpened=false;document.addEventListener("touchstart",e=>{if(e.touches.length===2&&route==="home"){pinchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchOpened=false}},{passive:true});
@@ -350,6 +385,76 @@ $("videoVault").onclick=vVaultAction;
 // Revoke thumbnail object URLs between gallery renders to avoid accumulating resources.
 const oldRenderVideoGallery=renderVideoGallery;renderVideoGallery=function(){for(const u of videoObjectURLs)URL.revokeObjectURL(u);videoObjectURLs.clear();oldRenderVideoGallery()};
 (async()=>{try{await vOpenDB();await vRefresh()}catch(err){console.error(err);toast("Video storage unavailable in this browser")}})();
+
+
+/* KING Camera lifecycle + capability-aware controls. Kept independent from other modules. */
+let kingCameraStream=null,kingCameraBusy=false,kingCameraFacing='environment',kingCameraDeviceId='',kingCameraRecorder=null,kingCameraChunks=[],kingCameraRecording=false,kingCameraTrack=null,kingCameraGridOn=false;
+let kingCameraLastStart=0;
+const cameraEl=id=>document.getElementById(id);
+function cameraMessage(msg,error=false){cameraEl('cameraStatus').textContent=msg;cameraEl('cameraError').hidden=!error;if(error)cameraEl('cameraError').textContent=msg;}
+function stopKingCamera(){
+  if(kingCameraRecorder&&kingCameraRecorder.state!=='inactive'){try{kingCameraRecorder.stop()}catch{}}
+  kingCameraRecorder=null;kingCameraRecording=false;
+  if(kingCameraStream){kingCameraStream.getTracks().forEach(t=>{try{t.stop()}catch{}});kingCameraStream=null;}
+  kingCameraTrack=null;const v=cameraEl('cameraPreview');if(v){v.pause();v.srcObject=null;}
+  const b=cameraEl('cameraRecord');if(b)b.textContent='● Record';
+}
+function cameraConstraints(){
+ const c={audio:false,video:{facingMode:{ideal:kingCameraFacing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}}};
+ if(kingCameraDeviceId)c.video.deviceId={exact:kingCameraDeviceId};
+ const res=cameraEl('cameraResolution')?.value||'auto';if(res!=='auto'){const [w,h]=res.split('x').map(Number);c.video.width={ideal:w};c.video.height={ideal:h};}
+ const fps=cameraEl('cameraFPS')?.value||'auto';if(fps!=='auto'){const n=Number(fps);c.video.frameRate={ideal:n,max:n};}
+ return c;
+}
+async function startKingCamera(){
+ if(route!=='camera'||document.hidden||kingCameraBusy||kingCameraStream)return;
+ if(!navigator.mediaDevices?.getUserMedia){cameraMessage('Camera is not available in this browser. Use a supported browser over HTTPS or localhost.',true);return;}
+ kingCameraBusy=true;cameraMessage('Requesting camera permission…');
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia(cameraConstraints());
+  if(route!=='camera'||document.hidden){stream.getTracks().forEach(t=>t.stop());return;}
+  // Ensure there is exactly one active KING camera stream.
+  if(kingCameraStream)kingCameraStream.getTracks().forEach(t=>t.stop());
+  kingCameraStream=stream;kingCameraTrack=stream.getVideoTracks()[0]||null;
+  const v=cameraEl('cameraPreview');v.srcObject=stream;await v.play().catch(()=>{});
+  const settings=kingCameraTrack?.getSettings?.()||{};cameraEl('cameraLensLabel').textContent=settings.width?`${settings.width}×${settings.height}`:'Camera ready';cameraEl('cameraFpsLabel').textContent=settings.frameRate?`${Math.round(settings.frameRate)} FPS`:'Auto FPS';
+  const caps=kingCameraTrack?.getCapabilities?.()||{};const maxW=caps.width?.max||settings.width||0;const maxF=caps.frameRate?.max||settings.frameRate||0;for(const opt of cameraEl('cameraResolution').options){if(opt.value==='3840x2160')opt.disabled=!!maxW&&maxW<3840;if(opt.value==='1920x1080')opt.disabled=!!maxW&&maxW<1920;if(opt.value==='1280x720')opt.disabled=!!maxW&&maxW<1280;}const fps60=[...cameraEl('cameraFPS').options].find(o=>o.value==='60');if(fps60)fps60.disabled=!!maxF&&maxF<55;const zoom=cameraEl('cameraZoom');if(caps.zoom){zoom.min=caps.zoom.min??1;zoom.max=caps.zoom.max??1;zoom.step=caps.zoom.step??0.1;zoom.value=settings.zoom??zoom.min;zoom.disabled=zoom.max<=zoom.min;}else{zoom.min=zoom.max=zoom.value=1;zoom.disabled=true;}
+  await refreshKingCameraDevices();cameraMessage('Camera ready · '+(settings.frameRate?Math.round(settings.frameRate)+' FPS':'automatic frame rate'));
+ }catch(err){
+  let msg='Unable to open camera. Please check camera permission and try again.';
+  if(err?.name==='NotAllowedError'||err?.name==='PermissionDeniedError')msg='Camera permission was denied. Allow camera access in browser or Android app settings, then retry.';
+  else if(err?.name==='NotFoundError'||err?.name==='DevicesNotFoundError')msg='No camera was found on this device.';
+  else if(err?.name==='NotReadableError'||err?.name==='TrackStartError')msg='Camera is busy or unavailable. Close other apps using the camera and retry.';
+  else if(err?.name==='OverconstrainedError'||err?.name==='ConstraintNotSatisfiedError')msg='Selected camera quality is not supported. Choose Auto or a lower setting.';
+  else if(err?.name==='SecurityError')msg='Camera access requires a secure HTTPS connection or localhost.';
+  cameraMessage(msg,true);
+ }finally{kingCameraBusy=false;}
+}
+async function refreshKingCameraDevices(){
+ try{const devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');const sel=cameraEl('cameraLens');const old=kingCameraDeviceId||sel.value;sel.innerHTML='';devices.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`Camera ${i+1}`;sel.appendChild(o)});if(devices.length){if(old&&devices.some(d=>d.deviceId===old))sel.value=old;else if(kingCameraTrack){const s=kingCameraTrack.getSettings?.();if(s?.deviceId&&devices.some(d=>d.deviceId===s.deviceId))sel.value=s.deviceId;}kingCameraDeviceId=sel.value;}else{const o=document.createElement('option');o.value='';o.textContent='Default camera';sel.appendChild(o);}}catch{}
+}
+async function restartKingCamera(){stopKingCamera();await startKingCamera();}
+cameraEl('cameraClose').onclick=()=>{stopKingCamera();goBack()};
+cameraEl('cameraSwitch').onclick=async()=>{kingCameraFacing=kingCameraFacing==='environment'?'user':'environment';kingCameraDeviceId='';await restartKingCamera()};
+cameraEl('cameraLens').onchange=async e=>{kingCameraDeviceId=e.target.value;await restartKingCamera()};
+cameraEl('cameraResolution').onchange=restartKingCamera;
+cameraEl('cameraFPS').onchange=restartKingCamera;
+cameraEl('cameraZoom').oninput=async e=>{try{if(kingCameraTrack?.applyConstraints)await kingCameraTrack.applyConstraints({advanced:[{zoom:Number(e.target.value)}]});}catch{cameraMessage('Zoom control is not supported by this camera.');}};
+cameraEl('cameraMirror').onclick=()=>{const v=cameraEl('cameraPreview');v.classList.toggle('mirror');cameraEl('cameraMirror').textContent='Mirror: '+(v.classList.contains('mirror')?'On':'Off')};
+cameraEl('cameraGrid').onclick=()=>{kingCameraGridOn=!kingCameraGridOn;const stage=cameraEl('cameraStage');stage.style.backgroundImage=kingCameraGridOn?'linear-gradient(to right,transparent 33%,#ffffff55 33.2%,transparent 33.5%,transparent 66%,#ffffff55 66.2%,transparent 66.5%),linear-gradient(to bottom,transparent 33%,#ffffff55 33.2%,transparent 33.5%,transparent 66%,#ffffff55 66.2%,transparent 66.5%)':'none';cameraEl('cameraGrid').textContent='Grid: '+(kingCameraGridOn?'On':'Off')};
+cameraEl('cameraFlash').onclick=()=>{const caps=kingCameraTrack?.getCapabilities?.()||{};if(!caps.torch)return toast('Flash/torch is not supported by this camera');const on=cameraEl('cameraFlash').dataset.on!=='1';kingCameraTrack.applyConstraints({advanced:[{torch:on}]}).then(()=>{cameraEl('cameraFlash').dataset.on=on?'1':'0';cameraEl('cameraFlash').textContent='Flash: '+(on?'On':'Off')}).catch(()=>toast('Could not change flash setting'))};
+cameraEl('cameraShutter').onclick=async()=>{const v=cameraEl('cameraPreview');if(!kingCameraStream||!v.videoWidth){cameraMessage('Camera is not ready. Please wait or retry.',true);return;}try{const c=document.createElement('canvas');const w=v.videoWidth,h=v.videoHeight;if(!w||!h)throw Error('No frame');c.width=w;c.height=h;const ctx=c.getContext('2d',{alpha:false});if(v.classList.contains('mirror')){ctx.translate(w,0);ctx.scale(-1,1);}ctx.drawImage(v,0,0,w,h);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.92));if(!blob)throw Error('Capture failed');await putMedia({id:makeId(),name:'KING_Camera_'+new Date().toISOString().replace(/[:.]/g,'-')+'.jpg',blob,createdAt:Date.now(),favorite:false,deletedAt:null,album:'Camera',type:'image/jpeg'});await refreshMedia();toast('Photo saved to KING Photos');}catch(err){cameraMessage('Photo could not be saved: '+(err?.message||'storage unavailable'),true)}};
+cameraEl('cameraRecord').onclick=()=>{
+ if(!kingCameraStream)return cameraMessage('Camera is not ready.',true);
+ if(!window.MediaRecorder)return toast('Video recording is not supported in this browser');
+ if(kingCameraRecording){try{kingCameraRecorder.stop()}catch{}return;}
+ try{const types=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];const mime=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';kingCameraChunks=[];kingCameraRecorder=new MediaRecorder(kingCameraStream,mime?{mimeType:mime}:undefined);kingCameraRecorder.ondataavailable=e=>{if(e.data?.size)kingCameraChunks.push(e.data)};kingCameraRecorder.onstop=async()=>{kingCameraRecording=false;cameraEl('cameraRecord').textContent='● Record';try{const blob=new Blob(kingCameraChunks,{type:kingCameraRecorder?.mimeType||'video/webm'});if(!blob.size)throw Error('No video data');const name='KING_Camera_'+new Date().toISOString().replace(/[:.]/g,'-')+(blob.type.includes('mp4')?'.mp4':'.webm');await vPut({id:vId(),name,blob,mime:blob.type,size:blob.size,createdAt:Date.now(),duration:0,width:cameraEl('cameraPreview').videoWidth||0,height:cameraEl('cameraPreview').videoHeight||0,favorite:false,watchLater:false,lastPosition:0,bookmarks:[],vault:false});await vRefresh();toast('Video saved to KING Videos');}catch(e){cameraMessage('Video could not be saved: '+(e?.message||'storage unavailable'),true)}kingCameraRecorder=null;};kingCameraRecorder.start(1000);kingCameraRecording=true;cameraEl('cameraRecord').textContent='■ Stop';}catch(e){toast('Recording is unavailable with the current camera settings')}
+};
+// Stop streams immediately when the app is backgrounded, navigated away, or unloaded.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopKingCamera();else if(route==='camera')startKingCamera()});
+window.addEventListener('pagehide',stopKingCamera);window.addEventListener('pageshow',()=>{if(route==='camera')startKingCamera()});
+if(navigator.mediaDevices?.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(route==='camera'&&kingCameraStream)refreshKingCameraDevices()});
+window.kingCameraReady=true;if(route==='camera')startKingCamera();
 
 </script>
 </body>
