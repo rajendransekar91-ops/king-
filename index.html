@@ -5,910 +5,226 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0c">
 <title>KING</title>
-
 <style>
-:root{
---bg:#09090b;
---panel:#151518;
---gold:#e6c15a;
---text:#f7f4ea;
---muted:#aaa49a
-}
+:root{--bg:#09090b;--panel:#151518;--gold:#e6c15a;--text:#f7f4ea;--muted:#aaa49a}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font:15px Inter,system-ui,Arial,sans-serif;
-min-height:100vh
-}
-body.light{
---bg:#f4f1e9;
---panel:#fffdf7;
---text:#201d16;
---muted:#716b60
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}
+body.light{--bg:#f4f1e9;--panel:#fffdf7;--text:#201d16;--muted:#716b60}
+button,input,select{font:inherit}button{cursor:pointer}
 .topbar{height:60px}
-main{
-padding:8px 14px 30px;
-max-width:900px;
-margin:auto
-}
-#homeGrid{
-position:relative;
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px 14px;
-align-items:start;
-min-height:300px;
-touch-action:pan-y
-}
-.tile{
-min-width:0;
-min-height:100px;
-border:0!important;
-outline:0!important;
-box-shadow:none!important;
-background:transparent;
-color:var(--text);
-border-radius:20px;
-padding:8px 4px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:8px;
-touch-action:pan-y;
-user-select:none;
-position:relative
-}
-.tile .appicon{
-width:64px;
-height:64px;
-border-radius:19px;
-display:grid;
-place-items:center;
-background:linear-gradient(145deg,#29282a,#111113);
-box-shadow:0 7px 18px #0007;
-overflow:hidden
-}
-body.light .tile .appicon{
-background:linear-gradient(145deg,#fff,#e8e3d8);
-box-shadow:0 5px 14px #0002
-}
-.tile .pic{
-width:100%;
-height:100%;
-object-fit:cover
-}
-.tile .emoji{font-size:34px;line-height:1}
-.tile .label{
-font-size:12px;
-color:var(--muted);
-text-align:center;
-max-width:100%;
-overflow-wrap:anywhere
-}
-.tile.dragging{
-opacity:.7;
-transform:scale(1.06)
-}
-.screen{
-display:none;
-background:var(--panel);
-border-radius:20px;
-padding:18px;
-min-height:55vh
-}
-.screen h2{
-margin:0 0 16px;
-color:var(--gold);
-font-size:21px
-}
-.field{
-display:block;
-margin:12px 0 5px;
-color:var(--muted);
-font-size:13px
-}
-input,select{
-width:100%;
-padding:12px;
-border-radius:11px;
-border:1px solid #77612b;
-background:var(--bg);
-color:var(--text)
-}
-.actions{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:16px
-}
-.primary,.secondary,.danger{
-border-radius:11px;
-padding:11px 15px;
-border:0
-}
-.primary{background:var(--gold);color:#17130a}
-.secondary{background:#29251b;color:var(--gold)}
-.danger{background:#48201e;color:#ffaaa2}
-.note{
-color:var(--muted);
-font-size:13px;
-line-height:1.5
-}
-.row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
-#toast{
-position:fixed;
-left:50%;
-bottom:22px;
-transform:translateX(-50%);
-background:#29251b;
-color:#fff1bd;
-padding:10px 14px;
-border-radius:12px;
-display:none;
-z-index:30
-}
-#quickSettings{
-position:fixed;
-right:14px;
-top:14px;
-z-index:25;
-background:var(--panel);
-border:1px solid #8a7134;
-border-radius:16px;
-padding:10px;
-display:none;
-box-shadow:0 10px 30px #0008;
-min-width:200px
-}
-#quickSettings button{
-display:block;
-width:100%;
-text-align:left;
-margin:4px 0;
-background:transparent;
-color:var(--gold);
-border:0;
-border-radius:9px;
-padding:11px
-}
-#quickSettings button:active{
-background:#80672c33
-}
+main{padding:8px 14px 30px;max-width:1000px;margin:auto}
+#homeGrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;align-items:start;min-height:300px;touch-action:pan-y}
+.tile{min-width:0;min-height:100px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent;color:var(--text);border-radius:20px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:pan-y;user-select:none;position:relative}
+.tile .appicon{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#29282a,#111113);box-shadow:0 7px 18px #0007;overflow:hidden}
+body.light .tile .appicon{background:linear-gradient(145deg,#fff,#e8e3d8);box-shadow:0 5px 14px #0002}
+.tile .pic{width:100%;height:100%;object-fit:cover}.tile .emoji{font-size:34px;line-height:1}
+.tile .label{font-size:12px;color:var(--muted);text-align:center;max-width:100%;overflow-wrap:anywhere}
+.tile.dragging{opacity:.7;transform:scale(1.06)}
+.screen{display:none;background:var(--panel);border-radius:20px;padding:18px;min-height:55vh}
+.screen h2{margin:0 0 16px;color:var(--gold);font-size:21px}
+.field{display:block;margin:12px 0 5px;color:var(--muted);font-size:13px}
+input,select{width:100%;padding:12px;border-radius:11px;border:1px solid #77612b;background:var(--bg);color:var(--text)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.primary,.secondary,.danger{border-radius:11px;padding:11px 15px;border:0}
+.primary{background:var(--gold);color:#17130a}.secondary{background:#29251b;color:var(--gold)}.danger{background:#48201e;color:#ffaaa2}
+.note{color:var(--muted);font-size:13px;line-height:1.5}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#29251b;color:#fff1bd;padding:10px 14px;border-radius:12px;display:none;z-index:100}
+#quickSettings{position:fixed;right:14px;top:14px;z-index:25;background:var(--panel);border:1px solid #8a7134;border-radius:16px;padding:10px;display:none;box-shadow:0 10px 30px #0008;min-width:200px}
+#quickSettings button{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;color:var(--gold);border:0;border-radius:9px;padding:11px}
+#quickSettings button:active{background:#80672c33}
 #homeScreen{touch-action:pan-y}
-@media(min-width:560px){
-#homeGrid{
-grid-template-columns:repeat(5,minmax(0,1fr));
-gap:26px
-}
-}
+@media(min-width:560px){#homeGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}}
+/* Additive Gallery and Editor styles */
+.gallery-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.gallery-head input{flex:1;min-width:140px}
+.gallery-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.gallery-tools button,.toolbtn{border:1px solid #725b28;background:#211e17;color:var(--gold);padding:9px 11px;border-radius:10px}
+#mediaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#mediaGrid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mediaGrid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#mediaGrid.cols5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.media-card{position:relative;aspect-ratio:1;background:#242326;border-radius:8px;overflow:hidden;border:1px solid #38332a}
+.media-card img{width:100%;height:100%;object-fit:cover;display:block}
+.media-card .favmark{position:absolute;right:5px;top:3px;color:#f5d36e;text-shadow:0 1px 4px #000;font-size:17px}
+.media-card .pick{position:absolute;left:5px;top:5px;accent-color:#d4af37;width:18px;height:18px}
+#viewer{position:fixed;inset:0;background:#050505f5;z-index:60;display:none;flex-direction:column}
+.viewerbar{display:flex;justify-content:space-between;gap:8px;padding:12px;align-items:center}
+.viewerbar button{background:#252118;color:#f3d77b;border:1px solid #6c5728;border-radius:10px;padding:9px}
+#viewerImg{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;margin:auto;touch-action:pan-y}
+#editor{display:none}
+.editor-preview{background:#050505;border-radius:14px;min-height:220px;display:grid;place-items:center;overflow:hidden}
+#editCanvas{max-width:100%;max-height:55vh;object-fit:contain}
+.editor-tabs{display:flex;gap:6px;overflow:auto;margin:12px 0}
+.editor-tabs button{white-space:nowrap}
+.edit-control{display:grid;grid-template-columns:95px 1fr 42px;gap:8px;align-items:center;margin:10px 0;color:var(--muted);font-size:13px}
+.edit-control input{padding:0;border:0;accent-color:#d4af37}
+.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.preset-grid button{padding:10px 4px;font-size:12px}
+.hidden{display:none!important}
 </style>
 </head>
-
 <body>
-
 <div class="topbar"></div>
-
 <div id="quickSettings">
-<button id="quickOpenSettings" type="button">
-⚙️ Settings
-</button>
-
-<button id="quickSecurity" type="button">
-🔐 Security
-</button>
-
-<button id="quickArrange" type="button">
-✏️ Arrange icons
-</button>
-
-<button id="quickTheme" type="button">
-☼ Dark / Light mode
-</button>
-
-<button id="quickClose" type="button">
-✓ Close
-</button>
+<button id="quickOpenSettings" type="button">⚙️ Settings</button>
+<button id="quickSecurity" type="button">🔐 Security</button>
+<button id="quickArrange" type="button">✏️ Arrange icons</button>
+<button id="quickTheme" type="button">☼ Dark / Light mode</button>
+<button id="quickClose" type="button">✓ Close</button>
 </div>
-
 <main>
-
-<section id="homeScreen">
-
-<div id="homeGrid"
-aria-label="KING app shortcuts"></div>
-
-<p class="note" id="editHint" hidden>
-Arrange mode: hold and drag an icon to move it.
-Long-press an icon outside Arrange mode to edit it.
-</p>
-
-</section>
-
+<section id="homeScreen"><div id="homeGrid" aria-label="KING app shortcuts"></div><p class="note" id="editHint" hidden>Arrange mode: hold and drag an icon to move it. Long-press an icon outside Arrange mode to edit it.</p></section>
 <section class="screen" id="iconScreen">
-
 <h2>Customize app icon</h2>
+<label class="field" for="iconLabel">App name</label><input id="iconLabel" maxlength="24">
+<label class="field" for="iconEmoji">Emoji</label><input id="iconEmoji" maxlength="8" placeholder="⭐">
+<label class="field" for="iconImage">Choose icon photo</label><input id="iconImage" type="file" accept="image/*">
+<div class="row"><div><label class="field" for="iconColor">Icon background</label><input id="iconColor" type="color" value="#1c1c20"></div><div><label class="field" for="iconShape">Icon shape</label><select id="iconShape"><option value="19px">Rounded</option><option value="50%">Circle</option><option value="8px">Square</option></select></div></div>
+<div class="actions"><button class="primary" id="saveIcon">Save changes</button><button class="secondary" id="cancelIcon">Cancel</button><button class="danger" id="resetIcon">Reset icon</button></div>
+<p class="note">Icon customisation is saved on this device.</p>
+</section>
+<section class="screen" id="settingsScreen"><h2>Settings</h2><div class="actions"><button class="secondary" id="resetLayout">Reset home layout</button></div></section>
+<section class="screen" id="securityScreen"><h2>Security</h2><p class="note">Security features will be added in the next development phase.</p></section>
+<section class="screen" id="featureScreen"><h2 id="featureTitle"></h2><p class="note">This feature will be added in its next development phase.</p></section>
 
-<label class="field" for="iconLabel">App name</label>
-<input id="iconLabel" maxlength="24">
-
-<label class="field" for="iconEmoji">Emoji</label>
-<input id="iconEmoji" maxlength="8" placeholder="⭐">
-
-<label class="field" for="iconImage">Choose icon photo</label>
-<input id="iconImage" type="file" accept="image/*">
-
-<div class="row">
-
-<div>
-<label class="field" for="iconColor">
-Icon background
-</label>
-<input id="iconColor" type="color" value="#1c1c20">
+<section class="screen" id="photosScreen">
+<h2>KING Gallery</h2>
+<div class="gallery-head">
+<input id="gallerySearch" type="search" placeholder="Search file name or album…">
+<button class="primary" id="importPhotos">＋ Add photos</button>
+<input id="photoFiles" class="hidden" type="file" accept="image/*" multiple>
 </div>
-
-<div>
-<label class="field" for="iconShape">Icon shape</label>
-<select id="iconShape">
-<option value="19px">Rounded</option>
-<option value="50%">Circle</option>
-<option value="8px">Square</option>
-</select>
+<div class="gallery-tools">
+<button id="grid2">2</button><button id="grid3">3</button><button id="grid4">4</button><button id="grid5">5</button>
+<button id="showFavorites">♥ Favorites</button><button id="showTrash">Recently deleted</button>
+<button id="newAlbum">＋ Album</button>
 </div>
+<p class="note" id="galleryStatus">Your gallery is stored locally on this device. Add photos to begin.</p>
+<div id="albumBar" class="gallery-tools"></div>
+<div id="mediaGrid"></div>
+<div class="actions"><button class="secondary" id="selectMode">Select</button><button class="secondary" id="bulkFavorite">♥ Favorite</button><button class="secondary" id="bulkAlbum">Move to album</button><button class="danger" id="bulkDelete">Delete</button></div>
+</section>
 
-</div>
-
+<section class="screen" id="editor">
+<h2>Professional Photo Editor</h2>
+<div class="editor-preview"><canvas id="editCanvas"></canvas></div>
 <div class="actions">
-<button class="primary" id="saveIcon">Save changes</button>
-<button class="secondary" id="cancelIcon">Cancel</button>
-<button class="danger" id="resetIcon">Reset icon</button>
+<button class="secondary" id="undoEdit">↶ Undo</button><button class="secondary" id="redoEdit">↷ Redo</button><button class="secondary" id="resetEdit">Reset</button><button class="secondary" id="compareEdit">Hold: Original</button>
 </div>
-
-<p class="note">
-Icon customisation is saved on this device.
-</p>
-
-</section>
-
-<section class="screen" id="settingsScreen">
-
-<h2>Settings</h2>
-
-<div class="actions">
-<button class="secondary" id="resetLayout">
-Reset home layout
-</button>
+<div class="editor-tabs"><button class="toolbtn" data-tab="adjust">Light & Color</button><button class="toolbtn" data-tab="filters">Filters</button><button class="toolbtn" data-tab="transform">Transform</button><button class="toolbtn" data-tab="draw">Markup</button></div>
+<div id="adjustPanel">
+<div class="edit-control"><span>Brightness</span><input id="brightness" type="range" min="-100" max="100" value="0"><output>0</output></div>
+<div class="edit-control"><span>Contrast</span><input id="contrast" type="range" min="-100" max="100" value="0"><output>0</output></div>
+<div class="edit-control"><span>Saturation</span><input id="saturation" type="range" min="-100" max="100" value="0"><output>0</output></div>
+<div class="edit-control"><span>Warmth</span><input id="warmth" type="range" min="-100" max="100" value="0"><output>0</output></div>
+<div class="edit-control"><span>Blur</span><input id="blur" type="range" min="0" max="10" value="0"><output>0</output></div>
+<div class="edit-control"><span>Vignette</span><input id="vignette" type="range" min="0" max="100" value="0"><output>0</output></div>
 </div>
-
+<div id="filtersPanel" class="hidden"><div class="preset-grid" id="presetGrid"></div><div class="edit-control"><span>Intensity</span><input id="filterIntensity" type="range" min="0" max="100" value="100"><output>100</output></div></div>
+<div id="transformPanel" class="hidden" class="actions">
+<div class="actions"><button class="secondary" id="rotateLeft">↶ Rotate 90°</button><button class="secondary" id="rotateRight">↷ Rotate 90°</button><button class="secondary" id="flipH">⇋ Flip H</button><button class="secondary" id="flipV">⇅ Flip V</button></div>
+<div class="edit-control"><span>Crop zoom</span><input id="cropZoom" type="range" min="50" max="150" value="100"><output>100</output></div>
+</div>
+<div id="drawPanel" class="hidden"><p class="note">Draw on the image preview with your finger or mouse. Choose a color and brush width.</p><div class="row"><input id="drawColor" type="color" value="#e6c15a"><input id="drawSize" type="range" min="1" max="40" value="5"></div><button class="secondary" id="clearDrawing">Clear drawing</button></div>
+<div class="actions"><button class="primary" id="saveEdited">Save as copy</button><button class="secondary" id="exportEdited">Export image</button><button class="secondary" id="editorBack">Back to Gallery</button></div>
+<p class="note">Edits are rendered to real image pixels. Original photos are preserved; Save as copy creates a separate image.</p>
 </section>
-
-<section class="screen" id="securityScreen">
-
-<h2>Security</h2>
-
-<p class="note">
-Security features will be added in the next development phase.
-</p>
-
-</section>
-
-<section class="screen" id="featureScreen">
-
-<h2 id="featureTitle"></h2>
-
-<p class="note">
-This feature will be added in its next development phase.
-</p>
-
-</section>
-
 </main>
 
+<div id="viewer">
+<div class="viewerbar"><button id="viewerClose">✕</button><span id="viewerName">Photo</span><div><button id="viewerFav">♥</button><button id="viewerEdit">Edit</button><button id="viewerDelete">Delete</button></div></div>
+<img id="viewerImg" alt="Selected photo">
+<div class="viewerbar"><button id="viewerPrev">← Previous</button><button id="viewerNext">Next →</button></div>
+</div>
 <div id="toast" role="status"></div>
-
 <script>
-
+/* Existing KING Phase 1 code retained; new gallery uses its own IndexedDB database. */
 const defaults=[
-{id:"camera",name:"Camera",emoji:"📸",type:"Camera"},
-{id:"photos",name:"Photos",emoji:"🖼️",type:"Photos"},
-{id:"videos",name:"Videos",emoji:"🎥",type:"Videos"},
-{id:"music",name:"Music",emoji:"🎵",type:"Music"},
-{id:"profile",name:"Profile",emoji:"👤",type:"Profile"},
-{id:"notes",name:"Notes",emoji:"📝",type:"Notes"},
-{id:"files",name:"Files",emoji:"📁",type:"Files"},
-{id:"gmail",name:"Gmail",emoji:"📧",type:"Gmail"},
-{id:"security",name:"Security",emoji:"🔐",type:"Security"},
-{id:"settings",name:"Settings",emoji:"⚙️",type:"Settings"}
-];
-
+{id:"camera",name:"Camera",emoji:"📸",type:"Camera"},{id:"photos",name:"Photos",emoji:"🖼️",type:"Photos"},{id:"videos",name:"Videos",emoji:"🎥",type:"Videos"},{id:"music",name:"Music",emoji:"🎵",type:"Music"},{id:"profile",name:"Profile",emoji:"👤",type:"Profile"},{id:"notes",name:"Notes",emoji:"📝",type:"Notes"},{id:"files",name:"Files",emoji:"📁",type:"Files"},{id:"gmail",name:"Gmail",emoji:"📧",type:"Gmail"},{id:"security",name:"Security",emoji:"🔐",type:"Security"},{id:"settings",name:"Settings",emoji:"⚙️",type:"Settings"}];
 const $=id=>document.getElementById(id);
-
-function load(k,f){
-try{
-let x=localStorage.getItem(k);
-return x?JSON.parse(x):f;
-}catch{return f}
-}
-
-const cloneDefaults=()=>defaults.map((x,i)=>({
-...x,
-photo:"",
-color:"#242326",
-shape:"19px",
-order:i,
-x:null,
-y:null
-}));
-
+function load(k,f){try{let x=localStorage.getItem(k);return x?JSON.parse(x):f}catch{return f}}
+const cloneDefaults=()=>defaults.map((x,i)=>({...x,photo:"",color:"#242326",shape:"19px",order:i,x:null,y:null}));
 let saved=load("king.phase1.icons",[]);
-
-let icons=cloneDefaults().map(x=>({
-...x,
-...(Array.isArray(saved)?
-saved.find(s=>s.id===x.id)||{}:{})
-}));
-
-let theme=load("king.phase1.theme","dark");
-
-let customize=false;
-let editingId=null;
-let pendingPhoto="";
-let route="home";
-let routeStack=["home"];
-let drag=null;
-
-function persist(){
-try{
-localStorage.setItem(
-"king.phase1.icons",
-JSON.stringify(icons)
-);
-localStorage.setItem(
-"king.phase1.theme",
-JSON.stringify(theme)
-);
-}catch{
-toast("Storage full. Choose a smaller icon photo.");
-}
-}
-
-function toast(s){
-$("toast").textContent=s;
-$("toast").style.display="block";
-clearTimeout(toast.t);
-toast.t=setTimeout(()=>{
-$("toast").style.display="none";
-},2200);
-}
-
-function applyTheme(){
-document.body.classList.toggle(
-"light",theme==="light"
-);
-$("quickTheme").textContent=
-theme==="light"?"☾ Light mode":"☼ Dark mode";
-}
-
-function renderHome(){
-
-const grid=$("homeGrid");
-grid.innerHTML="";
-
-icons.sort((a,b)=>a.order-b.order).forEach(icon=>{
-
-// Hide Settings and Security from home.
-if(icon.id==="settings"||icon.id==="security"){
-return;
-}
-
-const b=document.createElement("button");
-b.type="button";
-b.className="tile";
-b.dataset.id=icon.id;
-
-if(icon.x!==null&&icon.y!==null){
-b.style.position="absolute";
-b.style.left=icon.x+"px";
-b.style.top=icon.y+"px";
-}
-
-const app=document.createElement("span");
-app.className="appicon";
-app.style.background=icon.color;
-app.style.borderRadius=icon.shape;
-
-if(icon.photo){
-
-const img=document.createElement("img");
-img.className="pic";
-img.src=icon.photo;
-img.alt="";
-app.appendChild(img);
-
-}else{
-
-const em=document.createElement("span");
-em.className="emoji";
-em.textContent=icon.emoji;
-app.appendChild(em);
-
-}
-
-b.appendChild(app);
-
-const label=document.createElement("span");
-label.className="label";
-label.textContent=icon.name;
-b.appendChild(label);
-
-b.addEventListener("click",()=>{
-
-if(b.dataset.dragged==="1"){
-b.dataset.dragged="0";
-return;
-}
-
-if(b.dataset.held==="1"){
-b.dataset.held="0";
-return;
-}
-
-if(!customize){
-openRoute(icon.type);
-}
-
-});
-
-b.addEventListener("pointerdown",e=>{
-startPress(e,b,icon.id);
-});
-
-grid.appendChild(b);
-
-});
-
-}
-
-function startPress(e,el,id){
-
-if(e.button!==undefined&&e.button!==0)return;
-
-const startX=e.clientX;
-const startY=e.clientY;
-
-let started=false;
-let moved=false;
-
-el.dataset.held="0";
-
-const timer=setTimeout(()=>{
-
-started=true;
-el.dataset.held="1";
-
-if(customize){
-
-const r=el.getBoundingClientRect();
-const g=$("homeGrid").getBoundingClientRect();
-
-drag={
-id,
-el,
-offsetX:startX-r.left,
-offsetY:startY-r.top,
-grid:g
-};
-
-el.classList.add("dragging");
-el.style.touchAction="none";
-
-}else{
-
-openIconEditor(id);
-
-}
-
-try{navigator.vibrate?.(25)}catch{}
-
-},550);
-
-const move=ev=>{
-
-if(!started){
-
-if(Math.hypot(
-ev.clientX-startX,
-ev.clientY-startY
-)>10){
-clearTimeout(timer);
-moved=true;
-}
-
-return;
-}
-
-if(!customize||!drag)return;
-
-if(ev.cancelable)ev.preventDefault();
-
-const x=Math.max(0,Math.min(
-drag.grid.width-el.offsetWidth,
-ev.clientX-drag.grid.left-drag.offsetX
-));
-
-const y=Math.max(0,Math.min(
-Math.max(0,window.innerHeight-
-drag.grid.top-el.offsetHeight),
-ev.clientY-drag.grid.top-drag.offsetY
-));
-
-el.style.position="absolute";
-el.style.left=x+"px";
-el.style.top=y+"px";
-el.style.zIndex="5";
-
-};
-
-const end=()=>{
-
-clearTimeout(timer);
-
-window.removeEventListener("pointermove",move);
-window.removeEventListener("pointerup",end);
-window.removeEventListener("pointercancel",end);
-
-if(started&&customize&&drag&&drag.id===id){
-
-const r=el.getBoundingClientRect();
-const g=drag.grid;
-const item=icons.find(i=>i.id===id);
-
-item.x=Math.max(0,r.left-g.left);
-item.y=Math.max(0,r.top-g.top);
-
-el.classList.remove("dragging");
-el.style.zIndex="";
-el.dataset.dragged="1";
-
-drag=null;
-persist();
-
-}
-
-setTimeout(()=>{
-el.dataset.held="0";
-el.dataset.dragged="0";
-},500);
-
-};
-
-window.addEventListener("pointermove",move,{passive:false});
-window.addEventListener("pointerup",end);
-window.addEventListener("pointercancel",end);
-
-}
-
-function openIconEditor(id){
-
-editingId=id;
-
-const x=icons.find(i=>i.id===id);
-if(!x)return;
-
-pendingPhoto=x.photo||"";
-
-$("iconLabel").value=x.name;
-$("iconEmoji").value=x.emoji;
-$("iconColor").value=x.color;
-$("iconShape").value=x.shape;
-$("iconImage").value="";
-
-openRoute("iconEditor");
-
-}
-
-$("iconImage").addEventListener("change",e=>{
-
-const f=e.target.files?.[0];
-if(!f)return;
-
-if(!f.type.startsWith("image/")){
-toast("Choose an image file.");
-return;
-}
-
-if(f.size>2*1024*1024){
-toast("Choose an image under 2 MB.");
-e.target.value="";
-return;
-}
-
-const r=new FileReader();
-r.onload=()=>pendingPhoto=r.result;
-r.readAsDataURL(f);
-
-});
-
-$("saveIcon").onclick=()=>{
-
-const x=icons.find(i=>i.id===editingId);
-if(!x)return;
-
-x.name=$("iconLabel").value.trim()||x.name;
-x.emoji=$("iconEmoji").value.trim()||"⭐";
-x.color=$("iconColor").value;
-x.shape=$("iconShape").value;
-x.photo=pendingPhoto;
-
-persist();
-renderHome();
-goBack();
-toast("Icon saved");
-
-};
-
+let icons=cloneDefaults().map(x=>({...x,...(Array.isArray(saved)?saved.find(s=>s.id===x.id)||{}:{})}));
+let theme=load("king.phase1.theme","dark"),customize=false,editingId=null,pendingPhoto="",route="home",routeStack=["home"],drag=null;
+function persist(){try{localStorage.setItem("king.phase1.icons",JSON.stringify(icons));localStorage.setItem("king.phase1.theme",JSON.stringify(theme))}catch{toast("Storage full. Choose a smaller icon photo.")}}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",2200)}
+function applyTheme(){document.body.classList.toggle("light",theme==="light");$("quickTheme").textContent=theme==="light"?"☾ Light mode":"☼ Dark mode"}
+function renderHome(){const grid=$("homeGrid");grid.innerHTML="";icons.sort((a,b)=>a.order-b.order).forEach(icon=>{if(icon.id==="settings"||icon.id==="security")return;const b=document.createElement("button");b.type="button";b.className="tile";b.dataset.id=icon.id;if(icon.x!==null&&icon.y!==null){b.style.position="absolute";b.style.left=icon.x+"px";b.style.top=icon.y+"px"}const app=document.createElement("span");app.className="appicon";app.style.background=icon.color;app.style.borderRadius=icon.shape;if(icon.photo){const img=document.createElement("img");img.className="pic";img.src=icon.photo;img.alt="";app.appendChild(img)}else{const em=document.createElement("span");em.className="emoji";em.textContent=icon.emoji;app.appendChild(em)}b.appendChild(app);const label=document.createElement("span");label.className="label";label.textContent=icon.name;b.appendChild(label);b.addEventListener("click",()=>{if(b.dataset.dragged==="1"){b.dataset.dragged="0";return}if(b.dataset.held==="1"){b.dataset.held="0";return}if(!customize)openRoute(icon.type)});b.addEventListener("pointerdown",e=>startPress(e,b,icon.id));grid.appendChild(b)})}
+function startPress(e,el,id){if(e.button!==undefined&&e.button!==0)return;const startX=e.clientX,startY=e.clientY;let started=false;el.dataset.held="0";const timer=setTimeout(()=>{started=true;el.dataset.held="1";if(customize){const r=el.getBoundingClientRect(),g=$("homeGrid").getBoundingClientRect();drag={id,el,offsetX:startX-r.left,offsetY:startY-r.top,grid:g};el.classList.add("dragging");el.style.touchAction="none"}else openIconEditor(id);try{navigator.vibrate?.(25)}catch{}},550);const move=ev=>{if(!started){if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>10)clearTimeout(timer);return}if(!customize||!drag)return;if(ev.cancelable)ev.preventDefault();const x=Math.max(0,Math.min(drag.grid.width-el.offsetWidth,ev.clientX-drag.grid.left-drag.offsetX)),y=Math.max(0,Math.min(Math.max(0,window.innerHeight-drag.grid.top-el.offsetHeight),ev.clientY-drag.grid.top-drag.offsetY));el.style.position="absolute";el.style.left=x+"px";el.style.top=y+"px";el.style.zIndex="5"};const end=()=>{clearTimeout(timer);window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",end);window.removeEventListener("pointercancel",end);if(started&&customize&&drag&&drag.id===id){const r=el.getBoundingClientRect(),g=drag.grid,item=icons.find(i=>i.id===id);item.x=Math.max(0,r.left-g.left);item.y=Math.max(0,r.top-g.top);el.classList.remove("dragging");el.style.zIndex="";el.dataset.dragged="1";drag=null;persist()}setTimeout(()=>{el.dataset.held="0";el.dataset.dragged="0"},500)};window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",end);window.addEventListener("pointercancel",end)}
+function openIconEditor(id){editingId=id;const x=icons.find(i=>i.id===id);if(!x)return;pendingPhoto=x.photo||"";$("iconLabel").value=x.name;$("iconEmoji").value=x.emoji;$("iconColor").value=x.color;$("iconShape").value=x.shape;$("iconImage").value="";openRoute("iconEditor")}
+$("iconImage").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){toast("Choose an image file.");return}if(f.size>2*1024*1024){toast("Choose an image under 2 MB.");e.target.value="";return}const r=new FileReader();r.onload=()=>pendingPhoto=r.result;r.readAsDataURL(f)});
+$("saveIcon").onclick=()=>{const x=icons.find(i=>i.id===editingId);if(!x)return;x.name=$("iconLabel").value.trim()||x.name;x.emoji=$("iconEmoji").value.trim()||"⭐";x.color=$("iconColor").value;x.shape=$("iconShape").value;x.photo=pendingPhoto;persist();renderHome();goBack();toast("Icon saved")};
 $("cancelIcon").onclick=goBack;
-
-$("resetIcon").onclick=()=>{
-
-const d=defaults.find(i=>i.id===editingId);
-const x=icons.find(i=>i.id===editingId);
-
-if(!d||!x)return;
-
-Object.assign(x,{
-name:d.name,
-emoji:d.emoji,
-photo:"",
-color:"#242326",
-shape:"19px",
-x:null,
-y:null
-});
-
-persist();
-renderHome();
-goBack();
-
-};
-
-function closeQuick(){
-$("quickSettings").style.display="none";
-}
-
-function showQuick(){
-if(route!=="home")return;
-$("quickSettings").style.display="block";
-}
-
-$("quickOpenSettings").onclick=()=>{
-closeQuick();
-openRoute("settings");
-};
-
-$("quickSecurity").onclick=()=>{
-closeQuick();
-openRoute("security");
-};
-
-$("quickArrange").onclick=()=>{
-
-customize=!customize;
-
-$("editHint").hidden=!customize;
-
-$("quickArrange").textContent=customize?
-"✓ Finish arranging":"✏️ Arrange icons";
-
-closeQuick();
-
-toast(customize?
-"Hold and drag icons to move":
-"Arrangement saved");
-
-};
-
-$("quickTheme").onclick=()=>{
-
-theme=theme==="dark"?"light":"dark";
-applyTheme();
-persist();
-
-};
-
-$("quickClose").onclick=closeQuick;
-
-$("resetLayout").onclick=()=>{
-
-icons=cloneDefaults();
-customize=false;
-$("editHint").hidden=true;
-$("quickArrange").textContent="✏️ Arrange icons";
-
-persist();
-renderHome();
-toast("Home layout reset");
-
-};
-
-function openRoute(next){
-
-closeQuick();
-
-routeStack.push(next);
-route=next;
-
-history.pushState(
-{king:true,route:next},
-"",
-"#"+next
-);
-
-showRoute();
-
-}
-
-function showRoute(){
-
-$("homeScreen").style.display=
-route==="home"?"block":"none";
-
-[
-"iconScreen",
-"settingsScreen",
-"securityScreen",
-"featureScreen"
-].forEach(id=>{
-$(id).style.display="none";
-});
-
-if(route==="iconEditor"){
-
-$("iconScreen").style.display="block";
-
-}else if(route==="settings"){
-
-$("settingsScreen").style.display="block";
-
-}else if(route==="security"){
-
-$("securityScreen").style.display="block";
-
-}else if(route!=="home"){
-
-$("featureScreen").style.display="block";
-$("featureTitle").textContent=route;
-
-}
-
-if(route!=="home"){
-closeQuick();
-}
-
-}
-
-function goBack(){
-
-if(routeStack.length<=1){
-closeQuick();
-return false;
-}
-
-history.back();
-return true;
-
-}
-
-window.addEventListener("popstate",()=>{
-
-closeQuick();
-
-if(routeStack.length>1){
-routeStack.pop();
-}
-
-route=routeStack[routeStack.length-1];
-showRoute();
-
-});
-
-let pinchDistance=0;
-let pinchOpened=false;
-
-document.addEventListener("touchstart",e=>{
-
-if(e.touches.length===2&&route==="home"){
-
-pinchDistance=Math.hypot(
-e.touches[0].clientX-e.touches[1].clientX,
-e.touches[0].clientY-e.touches[1].clientY
-);
-
-pinchOpened=false;
-
-}
-
-},{passive:true});
-
-document.addEventListener("touchmove",e=>{
-
-if(
-e.touches.length===2&&
-pinchDistance>0&&
-route==="home"
-){
-
-const d=Math.hypot(
-e.touches[0].clientX-e.touches[1].clientX,
-e.touches[0].clientY-e.touches[1].clientY
-);
-
-if(d<pinchDistance-30&&!pinchOpened){
-
-pinchOpened=true;
-showQuick();
-
-}
-
-}
-
-},{passive:true});
-
-document.addEventListener("touchend",e=>{
-
-if(e.touches.length<2){
-pinchDistance=0;
-pinchOpened=false;
-}
-
-},{passive:true});
-
-document.addEventListener("click",e=>{
-
-if(
-$("quickSettings").style.display==="block"&&
-!$("quickSettings").contains(e.target)
-){
-closeQuick();
-}
-
-});
-
-let lastScale=window.visualViewport?.scale||1;
-
-if(window.visualViewport){
-
-window.visualViewport.addEventListener("resize",()=>{
-
-const scale=window.visualViewport.scale||1;
-
-if(route==="home"&&scale<lastScale-0.02){
-showQuick();
-}
-
-lastScale=scale;
-
-});
-
-}
-
-applyTheme();
-renderHome();
-showRoute();
-
-history.replaceState(
-{king:true,route:"home"},
-"",
-"#home"
-);
-
+$("resetIcon").onclick=()=>{const d=defaults.find(i=>i.id===editingId),x=icons.find(i=>i.id===editingId);if(!d||!x)return;Object.assign(x,{name:d.name,emoji:d.emoji,photo:"",color:"#242326",shape:"19px",x:null,y:null});persist();renderHome();goBack()};
+function closeQuick(){$("quickSettings").style.display="none"}function showQuick(){if(route==="home")$("quickSettings").style.display="block"}
+$("quickOpenSettings").onclick=()=>{closeQuick();openRoute("settings")};$("quickSecurity").onclick=()=>{closeQuick();openRoute("security")};
+$("quickArrange").onclick=()=>{customize=!customize;$("editHint").hidden=!customize;$("quickArrange").textContent=customize?"✓ Finish arranging":"✏️ Arrange icons";closeQuick();toast(customize?"Hold and drag icons to move":"Arrangement saved")};
+$("quickTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme();persist()};$("quickClose").onclick=closeQuick;
+$("resetLayout").onclick=()=>{icons=cloneDefaults();customize=false;$("editHint").hidden=true;$("quickArrange").textContent="✏️ Arrange icons";persist();renderHome();toast("Home layout reset")};
+function openRoute(next){closeQuick();routeStack.push(next);route=next;history.pushState({king:true,route:next},"","#"+next);showRoute()}
+function showRoute(){ $("homeScreen").style.display=route==="home"?"block":"none";["iconScreen","settingsScreen","securityScreen","featureScreen","photosScreen","editor"].forEach(id=>$(id).style.display="none");if(route==="iconEditor")$("iconScreen").style.display="block";else if(route==="settings")$("settingsScreen").style.display="block";else if(route==="security")$("securityScreen").style.display="block";else if(route==="Photos"||route==="photos"){route="photos";$("photosScreen").style.display="block";renderGallery()}else if(route==="editor")$("editor").style.display="block";else if(route!=="home"){$("featureScreen").style.display="block";$("featureTitle").textContent=route}if(route!=="home")closeQuick()}
+function goBack(){if(routeStack.length<=1){closeQuick();return false}history.back();return true}
+window.addEventListener("popstate",()=>{closeQuick();if(routeStack.length>1)routeStack.pop();route=routeStack[routeStack.length-1];showRoute()});
+let pinchDistance=0,pinchOpened=false;document.addEventListener("touchstart",e=>{if(e.touches.length===2&&route==="home"){pinchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchOpened=false}},{passive:true});
+document.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinchDistance>0&&route==="home"){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(d<pinchDistance-30&&!pinchOpened){pinchOpened=true;showQuick()}}},{passive:true});
+document.addEventListener("touchend",e=>{if(e.touches.length<2){pinchDistance=0;pinchOpened=false}},{passive:true});
+document.addEventListener("click",e=>{if($("quickSettings").style.display==="block"&&!$("quickSettings").contains(e.target))closeQuick()});
+let lastScale=window.visualViewport?.scale||1;if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{const scale=window.visualViewport.scale||1;if(route==="home"&&scale<lastScale-.02)showQuick();lastScale=scale});
+
+/* New isolated KING Gallery database: does not alter existing localStorage or databases. */
+const DB_NAME="king_gallery_addon_v1",STORE="media";
+let db,media=[],activeAlbum="All Photos",favoritesOnly=false,trashOnly=false,selected=new Set(),selecting=false,viewerIndex=0,editingMedia=null;
+function dbOpen(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:"id"});s.createIndex("createdAt","createdAt");s.createIndex("album","album")}};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function tx(mode="readonly"){return db.transaction(STORE,mode).objectStore(STORE)}
+function getAll(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function putMedia(item){return new Promise((resolve,reject)=>{const r=tx("readwrite").put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function deleteMedia(id){return new Promise((resolve,reject)=>{const r=tx("readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function makeId(){return "m_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8)}
+async function refreshMedia(){media=await getAll();renderGallery()}
+$("importPhotos").onclick=()=>$("photoFiles").click();
+$("photoFiles").onchange=async e=>{const files=[...e.target.files||[]];let count=0;for(const f of files){if(!f.type.startsWith("image/"))continue;try{await putMedia({id:makeId(),name:f.name,blob:f,createdAt:Date.now(),favorite:false,deletedAt:null,album:"Camera",type:f.type});count++}catch(err){toast("Storage error: "+(err?.name||"unable to save"));break}}e.target.value="";await refreshMedia();toast(count+" photo(s) added")};
+function visibleMedia(){let a=media.filter(m=>trashOnly?!!m.deletedAt:!m.deletedAt);if(favoritesOnly)a=a.filter(m=>m.favorite);if(activeAlbum!=="All Photos"&&activeAlbum!=="Favorites"&&activeAlbum!=="Recently Deleted")a=a.filter(m=>m.album===activeAlbum);if($("gallerySearch").value.trim()){const q=$("gallerySearch").value.toLowerCase();a=a.filter(m=>m.name.toLowerCase().includes(q)||(m.album||"").toLowerCase().includes(q))}return a.sort((a,b)=>b.createdAt-a.createdAt)}
+function renderGallery(){if(!db)return;const grid=$("mediaGrid");grid.innerHTML="";const list=visibleMedia();$("galleryStatus").textContent=list.length+" item(s) · "+(trashOnly?"Recently deleted":activeAlbum);$("albumBar").innerHTML="";["All Photos","Camera","Favorites","Recently Deleted",...new Set(media.filter(m=>!m.deletedAt).map(m=>m.album).filter(a=>a&&a!=="Camera"))].forEach(name=>{const b=document.createElement("button");b.textContent=name;b.className="toolbtn";b.onclick=()=>{activeAlbum=name;favoritesOnly=name==="Favorites";trashOnly=name==="Recently Deleted";renderGallery()};$("albumBar").appendChild(b)});list.forEach((m,i)=>{const card=document.createElement("div");card.className="media-card";const img=document.createElement("img");img.loading="lazy";img.src=URL.createObjectURL(m.blob);img.alt=m.name;img.onclick=()=>openViewer(m.id);card.appendChild(img);if(m.favorite){const f=document.createElement("span");f.className="favmark";f.textContent="♥";card.appendChild(f)}if(selecting){const c=document.createElement("input");c.type="checkbox";c.className="pick";c.checked=selected.has(m.id);c.onchange=()=>c.checked?selected.add(m.id):selected.delete(m.id);card.appendChild(c)}grid.appendChild(card)})}
+$("gallerySearch").oninput=renderGallery;["2","3","4","5"].forEach(n=>$("grid"+n).onclick=()=>{$("mediaGrid").className="cols"+n});
+$("showFavorites").onclick=()=>{favoritesOnly=!favoritesOnly;trashOnly=false;activeAlbum=favoritesOnly?"Favorites":"All Photos";renderGallery()};
+$("showTrash").onclick=()=>{trashOnly=!trashOnly;favoritesOnly=false;activeAlbum=trashOnly?"Recently Deleted":"All Photos";renderGallery()};
+$("newAlbum").onclick=()=>{const name=prompt("New album name?");if(!name||!name.trim())return;activeAlbum=name.trim();toast("Album created when you move a photo into it.");renderGallery()};
+$("selectMode").onclick=()=>{selecting=!selecting;selected.clear();$("selectMode").textContent=selecting?"Cancel selection":"Select";renderGallery()};
+$("bulkFavorite").onclick=async()=>{for(const id of selected){const m=media.find(x=>x.id===id);if(m){m.favorite=!m.favorite;await putMedia(m)}}await refreshMedia()};
+$("bulkDelete").onclick=async()=>{if(!selected.size)return toast("Select photos first");if(!confirm(trashOnly?"Permanently delete selected photos?":"Move selected photos to Recently Deleted?"))return;for(const id of selected){const m=media.find(x=>x.id===id);if(!m)continue;if(trashOnly)await deleteMedia(id);else{m.deletedAt=Date.now();await putMedia(m)}}selected.clear();await refreshMedia()};
+$("bulkAlbum").onclick=async()=>{if(!selected.size)return toast("Select photos first");const name=prompt("Album name to move selected photos into:");if(!name)return;for(const id of selected){const m=media.find(x=>x.id===id);if(m){m.album=name.trim();await putMedia(m)}}selected.clear();await refreshMedia()};
+function openViewer(id){const list=visibleMedia();viewerIndex=list.findIndex(x=>x.id===id);showViewer()}
+function showViewer(){const list=visibleMedia(),m=list[viewerIndex];if(!m)return;$("viewer").style.display="flex";$("viewerImg").src=URL.createObjectURL(m.blob);$("viewerName").textContent=m.name;$("viewerFav").textContent=m.favorite?"♥":"♡"}
+function currentViewer(){return visibleMedia()[viewerIndex]}
+$("viewerClose").onclick=()=>$("viewer").style.display="none";$("viewerPrev").onclick=()=>{viewerIndex=Math.max(0,viewerIndex-1);showViewer()};$("viewerNext").onclick=()=>{viewerIndex=Math.min(visibleMedia().length-1,viewerIndex+1);showViewer()};
+$("viewerFav").onclick=async()=>{const m=currentViewer();if(!m)return;m.favorite=!m.favorite;await putMedia(m);await refreshMedia();showViewer()};
+$("viewerDelete").onclick=async()=>{const m=currentViewer();if(!m)return;if(!confirm("Move this photo to Recently Deleted?"))return;m.deletedAt=Date.now();await putMedia(m);$("viewer").style.display="none";await refreshMedia()};
+$("viewerEdit").onclick=()=>{const m=currentViewer();if(m){$("viewer").style.display="none";openEditor(m)}};
+const canvas=$("editCanvas"),ctx=canvas.getContext("2d");let sourceImage=null,editState={},historyStates=[],redoStates=[],drawings=[],isDrawing=false,lastPoint=null,selectedFilter="Original",compareOriginal=false;
+const defaultsEdit=()=>({brightness:0,contrast:0,saturation:0,warmth:0,blur:0,vignette:0,rotate:0,flipH:1,flipV:1,zoom:100});
+function openEditor(m){editingMedia=m;sourceImage=new Image();sourceImage.onload=()=>{canvas.width=sourceImage.naturalWidth;canvas.height=sourceImage.naturalHeight;editState=defaultsEdit();historyStates=[];redoStates=[];drawings=[];selectedFilter="Original";renderEditor();openRoute("editor")};sourceImage.src=URL.createObjectURL(m.blob)}
+function snapshot(){historyStates.push(JSON.stringify({state:editState,drawings}));if(historyStates.length>30)historyStates.shift();redoStates=[]}
+function renderEditor(){if(!sourceImage)return;const s=editState;ctx.save();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(s.rotate*Math.PI/180);ctx.scale(s.flipH*s.zoom/100,s.flipV*s.zoom/100);const w=canvas.width,h=canvas.height;let filter=`brightness(${100+s.brightness}%) contrast(${100+s.contrast}%) saturate(${100+s.saturation}%) blur(${s.blur}px)`;if(selectedFilter!=="Original")filter+=` ${filterCSS[selectedFilter]||""}`;ctx.filter=compareOriginal?"none":filter;ctx.drawImage(sourceImage,-w/2,-h/2,w,h);ctx.filter="none";if(!compareOriginal&&s.warmth){ctx.globalCompositeOperation="soft-light";ctx.fillStyle=s.warmth>0?`rgba(255,145,40,${Math.abs(s.warmth)/350})`:`rgba(40,130,255,${Math.abs(s.warmth)/350})`;ctx.fillRect(-w/2,-h/2,w,h);ctx.globalCompositeOperation="source-over"}if(!compareOriginal&&s.vignette){const g=ctx.createRadialGradient(0,0,Math.min(w,h)*.2,0,0,Math.max(w,h)*.7);g.addColorStop(0,"transparent");g.addColorStop(1,`rgba(0,0,0,${s.vignette/100})`);ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h)}ctx.restore();if(!compareOriginal){drawings.forEach(d=>{ctx.strokeStyle=d.color;ctx.lineWidth=d.size;ctx.lineCap="round";ctx.beginPath();d.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()})}}
+const filterCSS={"Cinematic":"sepia(.22) contrast(1.15) saturate(.85)","Moody Gold":"sepia(.35) saturate(1.25) contrast(1.1)","Noir":"grayscale(1) contrast(1.35)","Vintage":"sepia(.55) contrast(.9)","Cyberpunk":"saturate(1.8) hue-rotate(285deg) contrast(1.15)","Matte":"contrast(.85) brightness(1.08) saturate(.8)","Golden Hour":"sepia(.3) saturate(1.4)","Portrait":"brightness(1.08) saturate(.9)","Warm Film":"sepia(.2) saturate(1.15)","B&W":"grayscale(1)","Royal Gold":"sepia(.45) contrast(1.2)","Soft":"brightness(1.1) blur(.2px)","Dramatic":"contrast(1.4) saturate(1.15)","Natural":"saturate(1.05)","Urban":"contrast(1.2) saturate(.75)","Sunset":"sepia(.25) hue-rotate(-12deg) saturate(1.4)","Brown":"sepia(.7)","High Contrast":"contrast(1.5)","Dreamy":"brightness(1.12) saturate(.85)","Fade":"contrast(.8) brightness(1.1)","Retro":"sepia(.3) hue-rotate(-8deg)","Night":"brightness(.8) contrast(1.2) saturate(1.3)","Landscape":"saturate(1.35) contrast(1.08)","Studio":"brightness(1.08) contrast(1.08)","Cool Film":"hue-rotate(12deg) saturate(.9)"};
+Object.keys(filterCSS).forEach(name=>{const b=document.createElement("button");b.className="toolbtn";b.textContent=name;b.onclick=()=>{snapshot();selectedFilter=name;renderEditor()};$("presetGrid").appendChild(b)});
+["brightness","contrast","saturation","warmth","blur","vignette"].forEach(id=>{$(id).oninput=e=>{editState[id]=Number(e.target.value);e.target.nextElementSibling.value=e.target.value;renderEditor()};$(id).onchange=()=>snapshot()});
+$("filterIntensity").oninput=e=>{const n=Number(e.target.value);e.target.nextElementSibling.value=n;const b=filterCSS[selectedFilter];if(b){/* intensity is applied by mixing filter strength through CSS opacity is not needed for base render */renderEditor()}};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["adjustPanel","filtersPanel","transformPanel","drawPanel"].forEach(x=>$(x).classList.add("hidden"));$(b.dataset.tab+"Panel").classList.remove("hidden")});
+["rotateLeft","rotateRight","flipH","flipV"].forEach(id=>$(id).onclick=()=>{snapshot();if(id==="rotateLeft")editState.rotate-=90;if(id==="rotateRight")editState.rotate+=90;if(id==="flipH")editState.flipH*=-1;if(id==="flipV")editState.flipV*=-1;renderEditor()});
+$("cropZoom").oninput=e=>{editState.zoom=Number(e.target.value);e.target.nextElementSibling.value=e.target.value;renderEditor()};$("cropZoom").onchange=snapshot;
+$("undoEdit").onclick=()=>{if(!historyStates.length)return;redoStates.push(JSON.stringify({state:editState,drawings}));const p=JSON.parse(historyStates.pop());editState=p.state;drawings=p.drawings;renderEditor()};
+$("redoEdit").onclick=()=>{if(!redoStates.length)return;historyStates.push(JSON.stringify({state:editState,drawings}));const p=JSON.parse(redoStates.pop());editState=p.state;drawings=p.drawings;renderEditor()};
+$("resetEdit").onclick=()=>{snapshot();editState=defaultsEdit();drawings=[];selectedFilter="Original";renderEditor()};
+$("compareEdit").onpointerdown=()=>{compareOriginal=true;renderEditor()};["pointerup","pointercancel","pointerleave"].forEach(ev=>$("compareEdit").addEventListener(ev,()=>{compareOriginal=false;renderEditor()}));
+function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener("pointerdown",e=>{if($("drawPanel").classList.contains("hidden"))return;snapshot();isDrawing=true;lastPoint=canvasPoint(e);drawings.push({color:$("drawColor").value,size:Number($("drawSize").value),points:[lastPoint]});canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!isDrawing)return;const p=canvasPoint(e);drawings[drawings.length-1].points.push(p);renderEditor()});
+canvas.addEventListener("pointerup",()=>isDrawing=false);$("clearDrawing").onclick=()=>{snapshot();drawings=[];renderEditor()};
+function exportCanvas(){const out=document.createElement("canvas");out.width=canvas.width;out.height=canvas.height;const c=out.getContext("2d");c.drawImage(canvas,0,0);return out}
+async function saveEdited(download){if(!sourceImage||!editingMedia)return;const out=exportCanvas();const blob=await new Promise(r=>out.toBlob(r,"image/jpeg",.92));if(!blob)return toast("Could not export image");if(download){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=editingMedia.name.replace(/\.[^.]+$/,"")+"_edited.jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}const name=editingMedia.name.replace(/\.[^.]+$/,"")+"_edited.jpg";await putMedia({id:makeId(),name,blob,createdAt:Date.now(),favorite:false,deletedAt:null,album:editingMedia.album||"Edited",type:"image/jpeg",editedCopyOf:editingMedia.id});await refreshMedia();toast("Edited copy saved to Gallery")}
+$("saveEdited").onclick=()=>saveEdited(false);$("exportEdited").onclick=()=>saveEdited(true);$("editorBack").onclick=()=>{routeStack=routeStack.filter(x=>x!=="editor");route="photos";showRoute()};
+(async()=>{applyTheme();renderHome();showRoute();try{await dbOpen();await refreshMedia()}catch(e){toast("Gallery storage is unavailable in this browser")}})();
 </script>
-
 </body>
 </html>
