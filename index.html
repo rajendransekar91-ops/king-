@@ -1,4 +1,5 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,308 +13,280 @@
 --panel:#151518;
 --gold:#e6c15a;
 --text:#f7f4ea;
---muted:#aaa49a
+--muted:#aaa49a;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font:15px Inter,system-ui,Arial,sans-serif;
-min-height:100vh
+margin:0;background:var(--bg);color:var(--text);
+font:15px system-ui,Arial,sans-serif;
+min-height:100vh;
 }
 body.light{
---bg:#f4f1e9;
---panel:#fffdf7;
---text:#201d16;
---muted:#716b60
+--bg:#f4f1e9;--panel:#fffdf7;
+--text:#201d16;--muted:#716b60;
 }
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{height:60px}
-main{
-padding:8px 14px 30px;
-max-width:900px;
-margin:auto
-}
+main{padding:8px 14px 30px;max-width:900px;margin:auto}
 #homeGrid{
-position:relative;
-display:grid;
+position:relative;display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px 14px;
-align-items:start;
-min-height:300px;
-touch-action:pan-y
+gap:22px 14px;min-height:300px;
+touch-action:pan-y;
 }
 .tile{
-min-width:0;
-min-height:100px;
-border:0!important;
-outline:0!important;
-box-shadow:none!important;
-background:transparent;
-color:var(--text);
-border-radius:20px;
-padding:8px 4px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:8px;
-touch-action:pan-y;
-user-select:none;
-position:relative
+min-width:0;min-height:100px;border:0;
+background:transparent;color:var(--text);
+border-radius:20px;padding:8px 4px;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+gap:8px;touch-action:pan-y;
+user-select:none;position:relative;
 }
-.tile .appicon{
-width:64px;
-height:64px;
-border-radius:19px;
-display:grid;
-place-items:center;
+.appicon{
+width:64px;height:64px;border-radius:19px;
+display:grid;place-items:center;
 background:linear-gradient(145deg,#29282a,#111113);
-box-shadow:0 7px 18px #0007;
-overflow:hidden
+box-shadow:0 7px 18px #0007;overflow:hidden;
 }
-body.light .tile .appicon{
-background:linear-gradient(145deg,#fff,#e8e3d8);
-box-shadow:0 5px 14px #0002
-}
-.tile .pic{
-width:100%;
-height:100%;
-object-fit:cover
-}
-.tile .emoji{font-size:34px;line-height:1}
-.tile .label{
-font-size:12px;
-color:var(--muted);
-text-align:center;
-max-width:100%;
-overflow-wrap:anywhere
-}
-.tile.dragging{
-opacity:.7;
-transform:scale(1.06)
-}
+.appicon img{width:100%;height:100%;object-fit:cover}
+.emoji{font-size:34px}
+.label{font-size:12px;color:var(--muted)}
+.dragging{opacity:.7;transform:scale(1.06)}
 .screen{
-display:none;
-background:var(--panel);
-border-radius:20px;
-padding:18px;
-min-height:55vh
+display:none;background:var(--panel);
+border-radius:20px;padding:18px;min-height:55vh;
 }
-.screen h2{
-margin:0 0 16px;
-color:var(--gold);
-font-size:21px
+h2{margin:0 0 16px;color:var(--gold)}
+.field{display:block;margin:12px 0 5px;color:var(--muted)}
+input,select,textarea{
+width:100%;padding:12px;border-radius:11px;
+border:1px solid #77612b;background:var(--bg);
+color:var(--text);
 }
-.field{
-display:block;
-margin:12px 0 5px;
-color:var(--muted);
-font-size:13px
-}
-input,select{
-width:100%;
-padding:12px;
-border-radius:11px;
-border:1px solid #77612b;
-background:var(--bg);
-color:var(--text)
-}
-.actions{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:16px
-}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .primary,.secondary,.danger{
-border-radius:11px;
-padding:11px 15px;
-border:0
+border-radius:11px;padding:11px 15px;border:0;
 }
 .primary{background:var(--gold);color:#17130a}
 .secondary{background:#29251b;color:var(--gold)}
 .danger{background:#48201e;color:#ffaaa2}
-.note{
-color:var(--muted);
-font-size:13px;
-line-height:1.5
-}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
 .row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
+.row>*{flex:1;min-width:0}
 #toast{
-position:fixed;
-left:50%;
-bottom:22px;
+position:fixed;left:50%;bottom:22px;
 transform:translateX(-50%);
-background:#29251b;
-color:#fff1bd;
-padding:10px 14px;
-border-radius:12px;
-display:none;
-z-index:30
+background:#29251b;color:#fff1bd;
+padding:10px 14px;border-radius:12px;
+display:none;z-index:500;max-width:90%;
 }
 #quickSettings{
-position:fixed;
-right:14px;
-top:14px;
-z-index:25;
-background:var(--panel);
-border:1px solid #8a7134;
-border-radius:16px;
-padding:10px;
-display:none;
-box-shadow:0 10px 30px #0008;
-min-width:200px
+position:fixed;right:14px;top:14px;z-index:200;
+background:var(--panel);border:1px solid #8a7134;
+border-radius:16px;padding:10px;display:none;
+min-width:200px;
 }
 #quickSettings button{
-display:block;
-width:100%;
-text-align:left;
-margin:4px 0;
-background:transparent;
-color:var(--gold);
-border:0;
-border-radius:9px;
-padding:11px
+display:block;width:100%;text-align:left;
+background:transparent;color:var(--gold);
+border:0;padding:11px;
 }
-#quickSettings button:active{
-background:#80672c33
+#kingCamera{
+display:none;position:fixed;inset:0;z-index:100;
+background:#080808;color:var(--gold);
+flex-direction:column;
 }
-#homeScreen{touch-action:pan-y}
+#camPreview{
+width:100%;flex:1;min-height:0;object-fit:cover;
+}
+#camTop,#camBottom{
+display:flex;align-items:center;
+justify-content:space-around;padding:14px;
+gap:8px;background:#111;
+}
+#kingCamera button{
+background:#211e17;color:var(--gold);
+border:1px solid #79642d;border-radius:18px;
+padding:10px;
+}
+#camShutter{
+width:68px;height:68px;border:5px solid var(--gold)!important;
+border-radius:50%!important;background:white!important;
+}
+#camShutter.recording{background:red!important}
+#camStatus{text-align:center;padding:8px}
+.galleryGrid{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+.mediaTile{
+background:var(--bg);border:1px solid #554725;
+border-radius:12px;overflow:hidden;
+color:var(--text);padding:0;text-align:left;
+}
+.mediaTile img,.mediaTile video{
+width:100%;aspect-ratio:1;object-fit:cover;
+display:block;pointer-events:none;
+}
+.mediaTile span{
+display:block;padding:7px;font-size:11px;
+overflow:hidden;text-overflow:ellipsis;
+}
+#mediaPreview,#editCanvas{
+width:100%;max-height:60vh;object-fit:contain;
+border-radius:12px;background:#080808;
+}
+#editorPanel input[type=range]{padding:4px}
 @media(min-width:560px){
-#homeGrid{
-grid-template-columns:repeat(5,minmax(0,1fr));
-gap:26px
-}
+#homeGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.galleryGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
 
 <body>
-
 <div class="topbar"></div>
 
 <div id="quickSettings">
-<button id="quickOpenSettings" type="button">
-⚙️ Settings
-</button>
-
-<button id="quickSecurity" type="button">
-🔐 Security
-</button>
-
-<button id="quickArrange" type="button">
-✏️ Arrange icons
-</button>
-
-<button id="quickTheme" type="button">
-☼ Dark / Light mode
-</button>
-
-<button id="quickClose" type="button">
-✓ Close
-</button>
+<button id="quickOpenSettings">⚙️ Settings</button>
+<button id="quickSecurity">🔐 Security</button>
+<button id="quickArrange">✏️ Arrange icons</button>
+<button id="quickTheme">☼ Dark / Light mode</button>
+<button id="quickClose">✓ Close</button>
 </div>
 
 <main>
-
 <section id="homeScreen">
-
-<div id="homeGrid"
-aria-label="KING app shortcuts"></div>
-
+<div id="homeGrid"></div>
 <p class="note" id="editHint" hidden>
-Arrange mode: hold and drag an icon to move it.
-Long-press an icon outside Arrange mode to edit it.
+Hold and drag icons to arrange.
+Long press to customize.
 </p>
-
 </section>
 
 <section class="screen" id="iconScreen">
-
 <h2>Customize app icon</h2>
-
-<label class="field" for="iconLabel">App name</label>
+<label class="field">App name</label>
 <input id="iconLabel" maxlength="24">
-
-<label class="field" for="iconEmoji">Emoji</label>
-<input id="iconEmoji" maxlength="8" placeholder="⭐">
-
-<label class="field" for="iconImage">Choose icon photo</label>
+<label class="field">Emoji</label>
+<input id="iconEmoji" maxlength="8">
+<label class="field">Choose icon photo</label>
 <input id="iconImage" type="file" accept="image/*">
-
 <div class="row">
-
 <div>
-<label class="field" for="iconColor">
-Icon background
-</label>
-<input id="iconColor" type="color" value="#1c1c20">
+<label class="field">Background</label>
+<input id="iconColor" type="color" value="#242326">
 </div>
-
 <div>
-<label class="field" for="iconShape">Icon shape</label>
+<label class="field">Shape</label>
 <select id="iconShape">
 <option value="19px">Rounded</option>
 <option value="50%">Circle</option>
 <option value="8px">Square</option>
 </select>
 </div>
-
 </div>
-
 <div class="actions">
 <button class="primary" id="saveIcon">Save changes</button>
 <button class="secondary" id="cancelIcon">Cancel</button>
 <button class="danger" id="resetIcon">Reset icon</button>
 </div>
-
-<p class="note">
-Icon customisation is saved on this device.
-</p>
-
 </section>
 
 <section class="screen" id="settingsScreen">
-
 <h2>Settings</h2>
-
 <div class="actions">
-<button class="secondary" id="resetLayout">
-Reset home layout
-</button>
+<button class="secondary" id="resetLayout">Reset home layout</button>
+<button class="secondary" id="settingsBack">Back</button>
 </div>
-
 </section>
 
 <section class="screen" id="securityScreen">
-
 <h2>Security</h2>
-
-<p class="note">
-Security features will be added in the next development phase.
-</p>
-
+<p class="note">Security features will be added in the next phase.</p>
+<button class="secondary" id="securityBack">Back</button>
 </section>
 
 <section class="screen" id="featureScreen">
-
 <h2 id="featureTitle"></h2>
-
-<p class="note">
-This feature will be added in its next development phase.
-</p>
-
+<p class="note">This feature will be added in the next phase.</p>
+<button class="secondary" id="featureBack">Back</button>
 </section>
 
+<section class="screen" id="galleryScreen">
+<h2 id="galleryTitle">Private Gallery</h2>
+<p class="note">KING private media storage</p>
+<div class="actions">
+<button class="secondary" id="galleryBack">← Back</button>
+<button class="primary" id="importMedia">＋ Import</button>
+</div>
+<input type="file" id="mediaInput" hidden multiple>
+<p class="note" id="galleryStatus"></p>
+<div class="galleryGrid" id="galleryGrid"></div>
+</section>
+
+<section class="screen" id="previewScreen">
+<h2 id="previewTitle">Preview</h2>
+<div id="previewContent"></div>
+<div class="actions">
+<button class="secondary" id="previewBack">← Back</button>
+<button class="primary" id="editMedia">✏️ Edit</button>
+<button class="secondary" id="renameMedia">Rename</button>
+<button class="secondary" id="shareMedia">Share</button>
+<button class="danger" id="deleteMedia">Delete</button>
+</div>
+</section>
+
+<section class="screen" id="editorScreen">
+<h2>Photo Editor</h2>
+<canvas id="editCanvas"></canvas>
+<div id="editorPanel">
+<label class="field">Brightness</label>
+<input id="brightness" type="range" min="30" max="180" value="100">
+<label class="field">Contrast</label>
+<input id="contrast" type="range" min="30" max="180" value="100">
+<label class="field">Saturation</label>
+<input id="saturation" type="range" min="0" max="200" value="100">
+<label class="field">Filter</label>
+<select id="photoFilter">
+<option value="none">Original</option>
+<option value="grayscale(100%)">Black & White</option>
+<option value="sepia(80%)">Vintage</option>
+<option value="sepia(35%) saturate(140%)">Warm</option>
+<option value="hue-rotate(25deg)">Color tone</option>
+</select>
+<div class="actions">
+<button class="secondary" id="rotatePhoto">↻ Rotate</button>
+<button class="secondary" id="flipPhoto">Flip</button>
+<button class="secondary" id="resetEdit">Reset</button>
+<button class="primary" id="saveEdit">Save copy</button>
+<button class="secondary" id="cancelEdit">Cancel</button>
+</div>
+</div>
+</section>
 </main>
 
 <div id="toast" role="status"></div>
 
-<script>
+<div id="kingCamera">
+<div id="camTop">
+<button id="camExit">← Back</button>
+<b>KING CAMERA</b>
+<button id="camFlip">🔄</button>
+</div>
+<video id="camPreview" autoplay playsinline muted></video>
+<div id="camStatus">PHOTO</div>
+<div id="camBottom">
+<button id="camMode">Video</button>
+<button id="camShutter" aria-label="Capture"></button>
+<button id="camGallery">Gallery</button>
+</div>
+</div>
 
+<script>
+const $=id=>document.getElementById(id);
 const defaults=[
 {id:"camera",name:"Camera",emoji:"📸",type:"Camera"},
 {id:"photos",name:"Photos",emoji:"🖼️",type:"Photos"},
@@ -327,862 +300,304 @@ const defaults=[
 {id:"settings",name:"Settings",emoji:"⚙️",type:"Settings"}
 ];
 
-const $=id=>document.getElementById(id);
-
 function load(k,f){
-try{
-let x=localStorage.getItem(k);
-return x?JSON.parse(x):f;
-}catch{return f}
+try{return JSON.parse(localStorage.getItem(k))??f}
+catch{return f}
 }
-
 const cloneDefaults=()=>defaults.map((x,i)=>({
-...x,
-photo:"",
-color:"#242326",
-shape:"19px",
-order:i,
-x:null,
-y:null
+...x,photo:"",color:"#242326",shape:"19px",
+order:i,x:null,y:null
 }));
-
 let saved=load("king.phase1.icons",[]);
-
 let icons=cloneDefaults().map(x=>({
-...x,
-...(Array.isArray(saved)?
-saved.find(s=>s.id===x.id)||{}:{})
+...x,...(Array.isArray(saved)?saved.find(s=>s.id===x.id)||{}:{})
 }));
-
 let theme=load("king.phase1.theme","dark");
-
-let customize=false;
-let editingId=null;
-let pendingPhoto="";
-let route="home";
-let routeStack=["home"];
-let drag=null;
-
-function persist(){
-try{
-localStorage.setItem(
-"king.phase1.icons",
-JSON.stringify(icons)
-);
-localStorage.setItem(
-"king.phase1.theme",
-JSON.stringify(theme)
-);
-}catch{
-toast("Storage full. Choose a smaller icon photo.");
-}
-}
+let customize=false,editingId=null,pendingPhoto="";
+let route="home",routeStack=["home"],drag=null;
 
 function toast(s){
 $("toast").textContent=s;
 $("toast").style.display="block";
 clearTimeout(toast.t);
-toast.t=setTimeout(()=>{
-$("toast").style.display="none";
-},2200);
+toast.t=setTimeout(()=>$("toast").style.display="none",2500);
 }
-
+function persist(){
+try{
+localStorage.setItem("king.phase1.icons",JSON.stringify(icons));
+localStorage.setItem("king.phase1.theme",JSON.stringify(theme));
+}catch{toast("Icon storage full")}
+}
 function applyTheme(){
-document.body.classList.toggle(
-"light",theme==="light"
-);
-$("quickTheme").textContent=
-theme==="light"?"☾ Light mode":"☼ Dark mode";
+document.body.classList.toggle("light",theme==="light");
+$("quickTheme").textContent=theme==="light"?"☾ Light mode":"☼ Dark mode";
 }
 
 function renderHome(){
-
-const grid=$("homeGrid");
-grid.innerHTML="";
-
+const grid=$("homeGrid");grid.innerHTML="";
 icons.sort((a,b)=>a.order-b.order).forEach(icon=>{
-
-// Hide Settings and Security from home.
-if(icon.id==="settings"||icon.id==="security"){
-return;
-}
-
+if(["settings","security"].includes(icon.id))return;
 const b=document.createElement("button");
-b.type="button";
-b.className="tile";
-b.dataset.id=icon.id;
-
+b.className="tile";b.dataset.id=icon.id;
 if(icon.x!==null&&icon.y!==null){
 b.style.position="absolute";
-b.style.left=icon.x+"px";
-b.style.top=icon.y+"px";
+b.style.left=icon.x+"px";b.style.top=icon.y+"px";
 }
-
 const app=document.createElement("span");
-app.className="appicon";
-app.style.background=icon.color;
+app.className="appicon";app.style.background=icon.color;
 app.style.borderRadius=icon.shape;
-
 if(icon.photo){
-
 const img=document.createElement("img");
-img.className="pic";
-img.src=icon.photo;
-img.alt="";
-app.appendChild(img);
-
+img.src=icon.photo;app.appendChild(img);
 }else{
-
 const em=document.createElement("span");
-em.className="emoji";
-em.textContent=icon.emoji;
+em.className="emoji";em.textContent=icon.emoji;
 app.appendChild(em);
-
 }
-
-b.appendChild(app);
-
 const label=document.createElement("span");
-label.className="label";
-label.textContent=icon.name;
-b.appendChild(label);
-
-b.addEventListener("click",()=>{
-
-if(b.dataset.dragged==="1"){
-b.dataset.dragged="0";
-return;
+label.className="label";label.textContent=icon.name;
+b.append(app,label);
+b.onclick=()=>{
+if(b.dataset.held==="1"||b.dataset.dragged==="1"){
+b.dataset.held="0";b.dataset.dragged="0";return;
 }
-
-if(b.dataset.held==="1"){
-b.dataset.held="0";
-return;
-}
-
-if(!customize){
-openRoute(icon.type);
-}
-
-});
-
-b.addEventListener("pointerdown",e=>{
-startPress(e,b,icon.id);
-});
-
+if(!customize)openRoute(icon.type);
+};
+b.addEventListener("pointerdown",e=>startPress(e,b,icon.id));
 grid.appendChild(b);
-
 });
-
 }
-
 function startPress(e,el,id){
-
-if(e.button!==undefined&&e.button!==0)return;
-
-const startX=e.clientX;
-const startY=e.clientY;
-
+if(e.button!==0)return;
+const sx=e.clientX,sy=e.clientY;
 let started=false;
-let moved=false;
-
-el.dataset.held="0";
-
+el.dataset.held="0";el.dataset.dragged="0";
 const timer=setTimeout(()=>{
-
-started=true;
-el.dataset.held="1";
-
+started=true;el.dataset.held="1";
 if(customize){
-
-const r=el.getBoundingClientRect();
-const g=$("homeGrid").getBoundingClientRect();
-
-drag={
-id,
-el,
-offsetX:startX-r.left,
-offsetY:startY-r.top,
-grid:g
-};
-
-el.classList.add("dragging");
-el.style.touchAction="none";
-
-}else{
-
-openIconEditor(id);
-
-}
-
+const r=el.getBoundingClientRect(),g=$("homeGrid").getBoundingClientRect();
+drag={id,el,offsetX:sx-r.left,offsetY:sy-r.top,grid:g};
+el.classList.add("dragging");el.style.touchAction="none";
+}else openIconEditor(id);
 try{navigator.vibrate?.(25)}catch{}
-
 },550);
-
 const move=ev=>{
-
 if(!started){
-
-if(Math.hypot(
-ev.clientX-startX,
-ev.clientY-startY
-)>10){
-clearTimeout(timer);
-moved=true;
-}
-
+if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>10)clearTimeout(timer);
 return;
 }
-
 if(!customize||!drag)return;
-
 if(ev.cancelable)ev.preventDefault();
-
-const x=Math.max(0,Math.min(
-drag.grid.width-el.offsetWidth,
-ev.clientX-drag.grid.left-drag.offsetX
-));
-
-const y=Math.max(0,Math.min(
-Math.max(0,window.innerHeight-
-drag.grid.top-el.offsetHeight),
-ev.clientY-drag.grid.top-drag.offsetY
-));
-
-el.style.position="absolute";
-el.style.left=x+"px";
-el.style.top=y+"px";
-el.style.zIndex="5";
-
+const x=Math.max(0,Math.min(drag.grid.width-el.offsetWidth,ev.clientX-drag.grid.left-drag.offsetX));
+const y=Math.max(0,ev.clientY-drag.grid.top-drag.offsetY);
+el.style.position="absolute";el.style.left=x+"px";el.style.top=y+"px";el.style.zIndex="5";
 };
-
 const end=()=>{
-
 clearTimeout(timer);
-
 window.removeEventListener("pointermove",move);
 window.removeEventListener("pointerup",end);
 window.removeEventListener("pointercancel",end);
-
 if(started&&customize&&drag&&drag.id===id){
-
-const r=el.getBoundingClientRect();
-const g=drag.grid;
+const r=el.getBoundingClientRect(),g=drag.grid;
 const item=icons.find(i=>i.id===id);
-
-item.x=Math.max(0,r.left-g.left);
-item.y=Math.max(0,r.top-g.top);
-
-el.classList.remove("dragging");
-el.style.zIndex="";
-el.dataset.dragged="1";
-
-drag=null;
-persist();
-
+item.x=Math.max(0,r.left-g.left);item.y=Math.max(0,r.top-g.top);
+el.classList.remove("dragging");el.style.zIndex="";
+el.dataset.dragged="1";drag=null;persist();
 }
-
-setTimeout(()=>{
-el.dataset.held="0";
-el.dataset.dragged="0";
-},500);
-
+setTimeout(()=>{el.dataset.held="0";el.dataset.dragged="0"},500);
 };
-
 window.addEventListener("pointermove",move,{passive:false});
 window.addEventListener("pointerup",end);
 window.addEventListener("pointercancel",end);
-
 }
-
 function openIconEditor(id){
-
 editingId=id;
-
-const x=icons.find(i=>i.id===id);
-if(!x)return;
-
+const x=icons.find(i=>i.id===id);if(!x)return;
 pendingPhoto=x.photo||"";
-
-$("iconLabel").value=x.name;
-$("iconEmoji").value=x.emoji;
-$("iconColor").value=x.color;
-$("iconShape").value=x.shape;
-$("iconImage").value="";
-
-openRoute("iconEditor");
-
+$("iconLabel").value=x.name;$("iconEmoji").value=x.emoji;
+$("iconColor").value=x.color;$("iconShape").value=x.shape;
+$("iconImage").value="";openRoute("iconEditor");
 }
-
-$("iconImage").addEventListener("change",e=>{
-
-const f=e.target.files?.[0];
-if(!f)return;
-
-if(!f.type.startsWith("image/")){
-toast("Choose an image file.");
-return;
+$("iconImage").onchange=e=>{
+const f=e.target.files[0];if(!f)return;
+if(!f.type.startsWith("image/")||f.size>2097152){
+toast("Choose an image under 2 MB");return;
 }
-
-if(f.size>2*1024*1024){
-toast("Choose an image under 2 MB.");
-e.target.value="";
-return;
-}
-
-const r=new FileReader();
-r.onload=()=>pendingPhoto=r.result;
-r.readAsDataURL(f);
-
-});
-
+const r=new FileReader();r.onload=()=>pendingPhoto=r.result;r.readAsDataURL(f);
+};
 $("saveIcon").onclick=()=>{
-
-const x=icons.find(i=>i.id===editingId);
-if(!x)return;
-
+const x=icons.find(i=>i.id===editingId);if(!x)return;
 x.name=$("iconLabel").value.trim()||x.name;
 x.emoji=$("iconEmoji").value.trim()||"⭐";
-x.color=$("iconColor").value;
-x.shape=$("iconShape").value;
-x.photo=pendingPhoto;
-
-persist();
-renderHome();
-goBack();
-toast("Icon saved");
-
+x.color=$("iconColor").value;x.shape=$("iconShape").value;x.photo=pendingPhoto;
+persist();renderHome();goBack();toast("Icon saved");
 };
-
-$("cancelIcon").onclick=goBack;
-
+$("cancelIcon").onclick=()=>goBack();
 $("resetIcon").onclick=()=>{
-
 const d=defaults.find(i=>i.id===editingId);
 const x=icons.find(i=>i.id===editingId);
-
 if(!d||!x)return;
-
-Object.assign(x,{
-name:d.name,
-emoji:d.emoji,
-photo:"",
-color:"#242326",
-shape:"19px",
-x:null,
-y:null
-});
-
-persist();
-renderHome();
-goBack();
-
+Object.assign(x,{name:d.name,emoji:d.emoji,photo:"",color:"#242326",shape:"19px",x:null,y:null});
+persist();renderHome();goBack();
 };
 
-function closeQuick(){
-$("quickSettings").style.display="none";
-}
-
-function showQuick(){
-if(route!=="home")return;
-$("quickSettings").style.display="block";
-}
-
-$("quickOpenSettings").onclick=()=>{
-closeQuick();
-openRoute("settings");
-};
-
-$("quickSecurity").onclick=()=>{
-closeQuick();
-openRoute("security");
-};
-
+function closeQuick(){$("quickSettings").style.display="none"}
+function showQuick(){if(route==="home")$("quickSettings").style.display="block"}
+$("quickOpenSettings").onclick=()=>openRoute("settings");
+$("quickSecurity").onclick=()=>openRoute("security");
 $("quickArrange").onclick=()=>{
-
-customize=!customize;
-
-$("editHint").hidden=!customize;
-
-$("quickArrange").textContent=customize?
-"✓ Finish arranging":"✏️ Arrange icons";
-
-closeQuick();
-
-toast(customize?
-"Hold and drag icons to move":
-"Arrangement saved");
-
+customize=!customize;$("editHint").hidden=!customize;
+$("quickArrange").textContent=customize?"✓ Finish arranging":"✏️ Arrange icons";
+closeQuick();toast(customize?"Hold and drag icons":"Arrangement saved");
 };
-
 $("quickTheme").onclick=()=>{
-
-theme=theme==="dark"?"light":"dark";
-applyTheme();
-persist();
-
+theme=theme==="dark"?"light":"dark";applyTheme();persist();
 };
-
 $("quickClose").onclick=closeQuick;
-
 $("resetLayout").onclick=()=>{
-
-icons=cloneDefaults();
-customize=false;
-$("editHint").hidden=true;
+if(!confirm("Reset home icons? Media will not be deleted."))return;
+icons=cloneDefaults();customize=false;$("editHint").hidden=true;
 $("quickArrange").textContent="✏️ Arrange icons";
-
-persist();
-renderHome();
-toast("Home layout reset");
-
+persist();renderHome();toast("Home layout reset");
 };
 
 function openRoute(next){
-
-closeQuick();
-
-routeStack.push(next);
-route=next;
-
-history.pushState(
-{king:true,route:next},
-"",
-"#"+next
-);
-
+closeQuick();routeStack.push(next);route=next;
+history.pushState({king:true,route:next},"","#"+next);
 showRoute();
-
 }
-
 function showRoute(){
-
-$("homeScreen").style.display=
-route==="home"?"block":"none";
-
-[
-"iconScreen",
-"settingsScreen",
-"securityScreen",
-"featureScreen"
-].forEach(id=>{
-$(id).style.display="none";
-});
-
-if(route==="iconEditor"){
-
-$("iconScreen").style.display="block";
-
-}else if(route==="settings"){
-
-$("settingsScreen").style.display="block";
-
-}else if(route==="security"){
-
-$("securityScreen").style.display="block";
-
+$("homeScreen").style.display=route==="home"?"block":"none";
+["iconScreen","settingsScreen","securityScreen","featureScreen",
+"galleryScreen","previewScreen","editorScreen"].forEach(id=>$(id).style.display="none");
+if(route==="iconEditor")$("iconScreen").style.display="block";
+else if(route==="settings")$("settingsScreen").style.display="block";
+else if(route==="security")$("securityScreen").style.display="block";
+else if(route==="Photos"||route==="Videos"){
+$("galleryScreen").style.display="block";
+renderGallery(route);
+}else if(route==="mediaPreview"){
+$("previewScreen").style.display="block";
+showPreview();
+}else if(route==="photoEditor"){
+$("editorScreen").style.display="block";
 }else if(route!=="home"){
-
 $("featureScreen").style.display="block";
 $("featureTitle").textContent=route;
-
 }
-
-if(route!=="home"){
-closeQuick();
+if(route==="Camera")openCamera();
+else if(cameraActive)closeCamera();
 }
-
-}
-
 function goBack(){
-
-if(routeStack.length<=1){
-closeQuick();
-return false;
+if(routeStack.length<=1){closeQuick();return false}
+history.back();return true;
 }
-
-history.back();
-return true;
-
-}
-
 window.addEventListener("popstate",()=>{
-
 closeQuick();
-
-if(routeStack.length>1){
-routeStack.pop();
-}
-
+if(routeStack.length>1)routeStack.pop();
 route=routeStack[routeStack.length-1];
 showRoute();
-
 });
+["settingsBack","securityBack","featureBack","galleryBack","previewBack","cancelEdit"]
+.forEach(id=>$(id).onclick=()=>goBack());
 
-let pinchDistance=0;
-let pinchOpened=false;
-
+let pinchDistance=0,pinchOpened=false;
 document.addEventListener("touchstart",e=>{
-
 if(e.touches.length===2&&route==="home"){
-
-pinchDistance=Math.hypot(
-e.touches[0].clientX-e.touches[1].clientX,
-e.touches[0].clientY-e.touches[1].clientY
-);
-
+pinchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
 pinchOpened=false;
-
 }
-
 },{passive:true});
-
 document.addEventListener("touchmove",e=>{
-
-if(
-e.touches.length===2&&
-pinchDistance>0&&
-route==="home"
-){
-
-const d=Math.hypot(
-e.touches[0].clientX-e.touches[1].clientX,
-e.touches[0].clientY-e.touches[1].clientY
-);
-
-if(d<pinchDistance-30&&!pinchOpened){
-
-pinchOpened=true;
-showQuick();
-
+if(e.touches.length===2&&pinchDistance>0&&route==="home"){
+const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+if(d<pinchDistance-30&&!pinchOpened){pinchOpened=true;showQuick()}
 }
-
-}
-
 },{passive:true});
-
 document.addEventListener("touchend",e=>{
-
-if(e.touches.length<2){
-pinchDistance=0;
-pinchOpened=false;
-}
-
+if(e.touches.length<2){pinchDistance=0;pinchOpened=false}
 },{passive:true});
-
 document.addEventListener("click",e=>{
-
-if(
-$("quickSettings").style.display==="block"&&
-!$("quickSettings").contains(e.target)
-){
-closeQuick();
-}
-
+if($("quickSettings").style.display==="block"&&!$("quickSettings").contains(e.target))closeQuick();
 });
-
 let lastScale=window.visualViewport?.scale||1;
-
-if(window.visualViewport){
-
-window.visualViewport.addEventListener("resize",()=>{
-
+window.visualViewport?.addEventListener("resize",()=>{
 const scale=window.visualViewport.scale||1;
-
-if(route==="home"&&scale<lastScale-0.02){
-showQuick();
-}
-
+if(route==="home"&&scale<lastScale-.02)showQuick();
 lastScale=scale;
-
 });
 
+/* PRIVATE MEDIA DATABASE */
+let dbPromise;
+function database(){
+if(dbPromise)return dbPromise;
+dbPromise=new Promise((resolve,reject)=>{
+const r=indexedDB.open("KING_Private_Media",1);
+r.onupgradeneeded=()=>{
+const db=r.result;
+db.createObjectStore("media",{keyPath:"id"});
+};
+r.onsuccess=()=>resolve(r.result);
+r.onerror=()=>reject(r.error);
+});
+return dbPromise;
 }
-
-applyTheme();
-renderHome();
-showRoute();
-
-history.replaceState(
-{king:true,route:"home"},
-"",
-"#home"
-);
-
-</script>
-<style>
-#kingCamera{
-display:none;
-position:fixed;
-inset:0;
-z-index:100;
-background:#080808;
-color:#e6c15a;
-flex-direction:column;
+async function mediaDB(action,value){
+const db=await database();
+return new Promise((resolve,reject)=>{
+const tx=db.transaction("media",action==="getAll"||action==="get"?"readonly":"readwrite");
+const store=tx.objectStore("media");
+const req=value===undefined?store[action]():store[action](value);
+let result;
+req.onsuccess=()=>result=req.result;
+tx.oncomplete=()=>resolve(result);
+tx.onerror=()=>reject(tx.error);
+tx.onabort=()=>reject(tx.error||new Error("Storage transaction failed"));
+});
 }
-#kingCamera video{
-width:100%;
-flex:1;
-min-height:0;
-object-fit:cover;
+function newId(){
+return Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
 }
-#camTop,#camBottom{
-display:flex;
-align-items:center;
-justify-content:space-around;
-padding:14px;
-gap:8px;
-background:#111;
+async function storeMedia(blob,name,type){
+const item={id:newId(),name,type,blob,created:Date.now(),mime:blob.type};
+await mediaDB("put",item);
+return item;
 }
-#kingCamera button{
-background:#211e17;
-color:#e6c15a;
-border:1px solid #79642d;
-border-radius:18px;
-padding:10px;
+let galleryType="Photos",selected=null;
+let galleryURLs=[],previewURL=null;
+function clearGalleryURLs(){
+galleryURLs.forEach(u=>URL.revokeObjectURL(u));galleryURLs=[];
 }
-#camShutter{
-width:68px;
-height:68px;
-border:5px solid #e6c15a!important;
-border-radius:50%!important;
-background:#fff!important;
-}
-#camShutter.recording{
-background:red!important;
-}
-#camStatus{
-text-align:center;
-font-size:13px;
-padding:8px;
-}
-</style>
-
-<div id="kingCamera">
-<div id="camTop">
-<button id="camExit">← Back</button>
-<b>KING CAMERA</b>
-<button id="camFlip">🔄</button>
-</div>
-
-<video id="camPreview" autoplay playsinline muted></video>
-
-<div id="camStatus">PHOTO</div>
-
-<div id="camBottom">
-<button id="camMode">Video</button>
-<button id="camShutter"></button>
-<button id="camGallery">Gallery</button>
-</div>
-</div>
-
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-let stream=null;
-let mode="photo";
-let facing="environment";
-let recorder=null;
-let recording=false;
-let active=false;
-
-async function startCamera(){
-stopCamera();
-
+async function renderGallery(type){
+galleryType=type;
+$("galleryTitle").textContent=type==="Photos"?"🖼️ Private Photos":"🎥 Private Videos";
+$("galleryGrid").innerHTML="";$("galleryStatus").textContent="Loading...";
+$("mediaInput").accept=type==="Photos"?"image/*":"video/*";
+clearGalleryURLs();
 try{
-if(!navigator.mediaDevices?.getUserMedia){
-throw new Error("Camera access unavailable");
-}
-
-const s=await navigator.mediaDevices.getUserMedia({
-video:{facingMode:{ideal:facing}},
-audio:mode==="video"
+const all=await mediaDB("getAll");
+if(route!==type)return;
+const items=all.filter(x=>x.type===type).sort((a,b)=>b.created-a.created);
+$("galleryStatus").textContent=items.length?items.length+" items":"No media yet. Capture with Camera or import.";
+items.forEach(item=>{
+const b=document.createElement("button");b.className="mediaTile";
+const u=URL.createObjectURL(item.blob);galleryURLs.push(u);
+const media=document.createElement(type==="Photos"?"img":"video");
+media.src=u;
+if(type==="Videos"){media.muted=true;media.preload="metadata"}
+const label=document.createElement("span");label.textContent=item.name;
+b.append(media,label);
+b.onclick=()=>{selected=item;openRoute("mediaPreview")};
+$("galleryGrid").appendChild(b);
 });
-
-if(!active){
-s.getTracks().forEach(t=>t.stop());
-return;
+}catch(e){$("galleryStatus").textContent="Storage error: "+e.message}
 }
-
-stream=s;
-$("camPreview").srcObject=s;
-await $("camPreview").play();
-$("camStatus").textContent=mode.toUpperCase();
-
-}catch(e){
-$("camStatus").textContent=
-"Camera permission required: "+e.message;
-}
-}
-
-function stopCamera(){
-if(stream){
-stream.getTracks().forEach(t=>t.stop());
-stream=null;
-}
-}
-
-function openCamera(){
-active=true;
-$("kingCamera").style.display="flex";
-startCamera();
-}
-
-function closeCamera(){
-active=false;
-if(recorder&&recorder.state==="recording"){
-recorder.stop();
-}
-stopCamera();
-$("kingCamera").style.display="none";
-}
-
-async function saveFile(blob,extension){
-
+$("importMedia").onclick=()=>$("mediaInput").click();
+$("mediaInput").onchange=async e=>{
+const files=Array.from(e.target.files||[]);
+const type=galleryType;
+let count=0;
 try{
-
-const { Filesystem, Directory } =
-Capacitor.Plugins;
-
-const fileName =
-"KING_"+Date.now()+"."+extension;
-
-const base64 = await new Promise((resolve,reject)=>{
-
-const reader = new FileReader();
-
-reader.onload = () => {
-resolve(reader.result.split(",")[1]);
-};
-
-reader.onerror = reject;
-
-reader.readAsDataURL(blob);
-
-});
-
-const folder =
-extension==="jpg" ? "Photos" : "Videos";
-
-await Filesystem.mkdir({
-path:folder,
-directory:Directory.Data,
-recursive:true
-});
-
-await Filesystem.writeFile({
-path:folder+"/"+fileName,
-data:base64,
-directory:Directory.Data
-});
-
-toast(folder==="Photos" ?
-"Photo saved privately in KING" :
-"Video saved privately in KING");
-
-}catch(error){
-
-toast("Save failed: "+error.message);
-
-}
-
-}
-
-$("camExit").onclick=()=>{
-closeCamera();
-goBack();
-};
-
-$("camFlip").onclick=()=>{
-if(recording)return;
-facing=facing==="environment"?"user":"environment";
-startCamera();
-};
-
-$("camMode").onclick=()=>{
-if(recording)return;
-mode=mode==="photo"?"video":"photo";
-$("camMode").textContent=mode==="photo"?"Video":"Photo";
-startCamera();
-};
-
-$("camShutter").onclick=()=>{
-if(!stream)return;
-
-if(mode==="photo"){
-const v=$("camPreview");
-if(!v.videoWidth)return;
-
-const c=document.createElement("canvas");
-c.width=v.videoWidth;
-c.height=v.videoHeight;
-c.getContext("2d").drawImage(v,0,0);
-
-c.toBlob(blob=>{
-if(blob){
-saveFile(blob,"jpg");
-$("camStatus").textContent="Photo captured";
-}
-},"image/jpeg",0.95);
-
-}else{
-if(recording){
-recorder.stop();
-return;
-}
-
-try{
-const chunks=[];
-recorder=new MediaRecorder(stream);
-
-recorder.ondataavailable=e=>{
-if(e.data.size)chunks.push(e.data);
-};
-
-recorder.onstop=()=>{
-const type=recorder.mimeType||"video/webm";
-saveFile(new Blob(chunks,{type}),"webm");
-recording=false;
-$("camShutter").classList.remove("recording");
-$("camStatus").textContent="Video captured";
-};
-
-recorder.start();
-recording=true;
-$("camShutter").classList.add("recording");
-$("camStatus").textContent="Recording...";
-
-}catch(e){
-$("camStatus").textContent="Recording unavailable";
-}
-}
-};
-
-$("camGallery").onclick=()=>{
-const input=document.createElement("input");
-input.type="file";
-input.accept="image/*,video/*";
-input.onchange=()=>{
-const f=input.files?.[0];
-if(!f)return;
-const url=URL.createObjectURL(f);
-window.open(url,"_blank");
-};
-input.click();
-};
-
-const originalShowRoute=showRoute;
-
-showRoute=function(){
-originalShowRoute();
-
-if(route==="Camera"){
-$("featureScreen").style.display="none";
-openCamera();
-}else if(active){
-closeCamera();
-}
-};
-})();
-</script>
-</body>
-</html>
+for(const f of files){
+if(!f.type.startsWith(type==="Photos"?"image/":"video/"))continue;
+await storeMedia(f,f.name,t
